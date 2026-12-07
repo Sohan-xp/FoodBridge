@@ -1,0 +1,18 @@
+ docs/development-logs/frontend/FE-003.md           | 192 [32m+++++++++[m
+ frontend/angular.json                              |  25 [32m+[m[31m-[m
+ frontend/package.json                              |  18 [32m+[m[31m-[m
+ frontend/src/app/app.html                          | 449 [32m+++++[m[31m----------------[m
+ frontend/src/app/app.scss                          | 178 [32m++++++++[m
+ frontend/src/app/app.spec.ts                       |  39 [32m+[m[31m-[m
+ frontend/src/app/app.ts                            |  14 [32m+[m[31m-[m
+ .../src/app/core/config/app-config.service.spec.ts |  70 [32m++++[m
+ frontend/src/app/core/config/app-config.service.ts |  72 [32m++++[m
+ .../src/environments/environment.development.ts    |  27 [32m++[m
+ .../src/environments/environment.integration.ts    |  20 [32m+[m
+ frontend/src/environments/environment.model.ts     |  24 [32m++[m
+ frontend/src/environments/environment.ts           |  27 [32m++[m
+ frontend/src/proxy.conf.json                       |   7 [32m+[m
+ frontend/src/styles.scss                           |  15 [32m+[m[31m-[m
+ frontend/tsconfig.app.json                         |   3 [32m+[m[31m-[m
+ frontend/tsconfig.json                             |  16 [32m+[m[31m-[m
+ 17 files changed, 827 insertions(+), 369 deletions(-)
