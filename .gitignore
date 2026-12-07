@@ -1,0 +1,36 @@
+# Node.js
+**/node_modules/
+
+# Angular
+**/.angular/
+**/dist/
+**/coverage/
+**/out-tsc/
+
+# Java
+**/target/
+*.class
+
+# Environment variables
+**/.env
+**/.env.*
+!**/.env.example
+
+# Security
+*.pem
+*.key
+
+# IDE
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+~$*
