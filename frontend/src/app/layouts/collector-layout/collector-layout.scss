@@ -1,0 +1,135 @@
+.collector-layout {
+    position: relative;
+
+    max-width: 720px;
+
+    min-height: 100dvh;
+
+    margin-inline: auto;
+
+    background: #f5f7f6;
+}
+
+.collector-header {
+    position: sticky;
+
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 72px;
+
+    padding: 16px 20px;
+
+    background: #102f2b;
+
+    color: #ffffff;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 10px;
+
+    background: #d9ff70;
+
+    color: #102f2b;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.portal-label {
+    color: #c6e0d5;
+
+    font-size: 12px;
+}
+
+.collector-content {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-navigation {
+    position: fixed;
+
+    bottom: 0;
+    left: 50%;
+
+    z-index: 50;
+
+    transform: translateX(-50%);
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: 720px;
+
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+
+    background: #ffffff;
+
+    border-top: 1px solid #dce5e0;
+}
+
+.bottom-navigation a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 52px;
+
+    border-radius: 10px;
+
+    color: #64776e;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.nav-icon {
+    display: grid;
+    place-items: center;
+
+    width: 26px;
+    height: 26px;
+
+    border-radius: 8px;
+
+    background: #edf2ef;
+
+    font-weight: 700;
+}
+
+.bottom-navigation a.active {
+    background: #e5f4eb;
+
+    color: #155b4c;
+}
+
+.active .nav-icon {
+    background: #155b4c;
+
+    color: #ffffff;
+}

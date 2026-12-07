@@ -1,0 +1,45 @@
+<div class="collector-layout">
+
+    <header class="collector-header">
+
+        <a routerLink="/" class="brand">
+
+            <span class="brand-icon">FB</span>
+
+            <span>FoodBridge</span>
+
+        </a>
+
+        <span class="portal-label">
+            Collector
+        </span>
+
+    </header>
+
+    <main class="collector-content">
+
+        <router-outlet></router-outlet>
+
+    </main>
+
+    <nav class="bottom-navigation" aria-label="Collector navigation">
+
+        @for (item of navigation; track item.path) {
+
+        <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{
+          exact: true
+        }" ariaCurrentWhenActive="page">
+
+            <span class="nav-icon" aria-hidden="true">
+                {{ item.label.charAt(0) }}
+            </span>
+
+            <span>{{ item.label }}</span>
+
+        </a>
+
+        }
+
+    </nav>
+
+</div>

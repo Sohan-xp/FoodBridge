@@ -1,0 +1,95 @@
+<div class="dashboard-layout">
+
+    @if (sidebarOpen()) {
+
+    <button type="button" class="sidebar-overlay" aria-label="Close sidebar" (click)="closeSidebar()">
+    </button>
+
+    }
+
+    <aside id="dashboard-sidebar" class="sidebar" [class.sidebar-open]="sidebarOpen()">
+
+        <a routerLink="/" class="brand">
+
+            <span class="brand-icon">FB</span>
+
+            <span>FoodBridge</span>
+
+        </a>
+
+        <div class="portal-label">
+
+            {{ portalLabel() }}
+
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Portal navigation">
+
+            @for (item of navigation(); track item.path) {
+
+            <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{
+            exact: true
+          }" ariaCurrentWhenActive="page" (click)="closeSidebar()">
+
+                <span class="nav-dot"></span>
+
+                {{ item.label }}
+
+            </a>
+
+            }
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <span>FoodBridge v0.1.0</span>
+
+            <a routerLink="/">
+                Return to website
+            </a>
+
+        </div>
+
+    </aside>
+
+    <section class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div class="header-title">
+
+                <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar"
+                    aria-controls="dashboard-sidebar" [attr.aria-expanded]="sidebarOpen()" (click)="toggleSidebar()">
+
+                    Menu
+
+                </button>
+
+                <strong>{{ portalLabel() }}</strong>
+
+            </div>
+
+            <div class="header-profile">
+
+                <span class="preview-label">
+                    Development Preview
+                </span>
+
+                <span class="avatar">
+                    {{ portalRole().charAt(0) }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <main class="dashboard-content">
+
+            <router-outlet></router-outlet>
+
+        </main>
+
+    </section>
+
+</div>

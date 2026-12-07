@@ -1,0 +1,38 @@
+<section class="placeholder-page">
+
+    <div class="placeholder-card">
+
+        <div class="page-icon">
+            FB
+        </div>
+
+        <span class="eyebrow">
+            {{ pageData()['section'] || 'FoodBridge' }}
+        </span>
+
+        <h1>
+            {{ pageData()['pageTitle'] || 'FoodBridge' }}
+        </h1>
+
+        <p>
+            {{
+            pageData()['description'] ||
+            'This module is currently under development.'
+            }}
+        </p>
+
+        <div class="development-status">
+
+            <span class="status-dot"></span>
+
+            Development in progress
+
+        </div>
+
+        <a routerLink="/" class="home-link">
+            Return to homepage
+        </a>
+
+    </div>
+
+</section>

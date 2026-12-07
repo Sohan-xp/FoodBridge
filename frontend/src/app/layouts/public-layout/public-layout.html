@@ -1,0 +1,98 @@
+<div class="public-layout">
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a routerLink="/" class="brand" (click)="closeMenu()">
+
+                <span class="brand-icon">FB</span>
+
+                <span>FoodBridge</span>
+
+            </a>
+
+            <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-controls="public-navigation"
+                [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+
+                {{ menuOpen() ? 'Close' : 'Menu' }}
+
+            </button>
+
+            <nav id="public-navigation" class="navigation" [class.menu-open]="menuOpen()" aria-label="Main navigation">
+
+                @for (item of navigation; track item.path) {
+
+                <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{
+              exact: true
+            }" ariaCurrentWhenActive="page" (click)="closeMenu()">
+
+                    {{ item.label }}
+
+                </a>
+
+                }
+
+                <div class="header-actions">
+
+                    <a routerLink="/auth/login" class="login-link" (click)="closeMenu()">
+
+                        Login
+
+                    </a>
+
+                    <a routerLink="/auth/register/donor" class="primary-button" (click)="closeMenu()">
+
+                        Donate Food
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="page-content">
+
+        <router-outlet></router-outlet>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <strong>FoodBridge</strong>
+
+                <p>
+                    Bridging surplus food with people in need.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a routerLink="/privacy">Privacy</a>
+
+                <a routerLink="/terms">Terms</a>
+
+                <a routerLink="/contact">Contact</a>
+
+            </div>
+
+            <span class="copyright">
+
+                © {{ currentYear }} FoodBridge
+
+            </span>
+
+        </div>
+
+    </footer>
+
+</div>
