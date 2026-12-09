@@ -1,9 +1,14 @@
-export type PortalRole =
-    | 'ADMIN'
-    | 'DONOR'
-    | 'NGO'
-    | 'COLLECTOR';
+// export type PortalRole =
+//     | 'ADMIN'
+//     | 'DONOR'
+//     | 'NGO'
+//     | 'COLLECTOR';
+import type {
+    UserRole,
+} from '../models/user/role.model';
 
+
+export type PortalRole = UserRole;
 export interface NavigationItem {
     readonly label: string;
     readonly path: string;

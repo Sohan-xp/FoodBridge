@@ -1,0 +1,523 @@
+/**
+ * FoodBridge Permission Models
+ *
+ * Task: FE-005.04
+ *
+ * Defines permission identifiers and
+ * default role-based permission mappings.
+ */
+
+import type {
+    UserRole,
+} from './role.model';
+
+
+export const PERMISSIONS = {
+
+    // Common permissions
+
+    PROFILE_VIEW: 'PROFILE_VIEW',
+
+    PROFILE_UPDATE: 'PROFILE_UPDATE',
+
+    NOTIFICATIONS_VIEW: 'NOTIFICATIONS_VIEW',
+
+    NOTIFICATIONS_MANAGE: 'NOTIFICATIONS_MANAGE',
+
+
+    // Administration permissions
+
+    ADMIN_DASHBOARD_VIEW:
+        'ADMIN_DASHBOARD_VIEW',
+
+    USERS_VIEW:
+        'USERS_VIEW',
+
+    USERS_MANAGE:
+        'USERS_MANAGE',
+
+    NGO_VERIFICATION_REVIEW:
+        'NGO_VERIFICATION_REVIEW',
+
+    NGO_VERIFICATION_APPROVE:
+        'NGO_VERIFICATION_APPROVE',
+
+    NGO_VERIFICATION_REJECT:
+        'NGO_VERIFICATION_REJECT',
+
+    PLATFORM_DONATIONS_VIEW:
+        'PLATFORM_DONATIONS_VIEW',
+
+    DISPUTES_MANAGE:
+        'DISPUTES_MANAGE',
+
+    AUDIT_LOGS_VIEW:
+        'AUDIT_LOGS_VIEW',
+
+    PLATFORM_REPORTS_VIEW:
+        'PLATFORM_REPORTS_VIEW',
+
+
+    // Donor permissions
+
+    DONOR_DASHBOARD_VIEW:
+        'DONOR_DASHBOARD_VIEW',
+
+    DONATION_CREATE:
+        'DONATION_CREATE',
+
+    DONATION_VIEW_OWN:
+        'DONATION_VIEW_OWN',
+
+    DONATION_UPDATE:
+        'DONATION_UPDATE',
+
+    DONATION_PUBLISH:
+        'DONATION_PUBLISH',
+
+    DONATION_CANCEL:
+        'DONATION_CANCEL',
+
+    DONATION_DELETE_DRAFT:
+        'DONATION_DELETE_DRAFT',
+
+    DONATION_REQUESTS_VIEW:
+        'DONATION_REQUESTS_VIEW',
+
+    FOOD_REQUEST_APPROVE:
+        'FOOD_REQUEST_APPROVE',
+
+    FOOD_REQUEST_REJECT:
+        'FOOD_REQUEST_REJECT',
+
+    DONOR_PICKUPS_VIEW:
+        'DONOR_PICKUPS_VIEW',
+
+    HANDOVER_OTP_GENERATE:
+        'HANDOVER_OTP_GENERATE',
+
+
+    // NGO permissions
+
+    NGO_DASHBOARD_VIEW:
+        'NGO_DASHBOARD_VIEW',
+
+    NGO_PROFILE_MANAGE:
+        'NGO_PROFILE_MANAGE',
+
+    NGO_VERIFICATION_SUBMIT:
+        'NGO_VERIFICATION_SUBMIT',
+
+    DONATION_DISCOVER:
+        'DONATION_DISCOVER',
+
+    FOOD_REQUEST_CREATE:
+        'FOOD_REQUEST_CREATE',
+
+    FOOD_REQUEST_VIEW_OWN:
+        'FOOD_REQUEST_VIEW_OWN',
+
+    FOOD_REQUEST_CANCEL:
+        'FOOD_REQUEST_CANCEL',
+
+    ALLOCATION_VIEW_OWN:
+        'ALLOCATION_VIEW_OWN',
+
+    COLLECTORS_VIEW:
+        'COLLECTORS_VIEW',
+
+    COLLECTORS_INVITE:
+        'COLLECTORS_INVITE',
+
+    COLLECTORS_MANAGE:
+        'COLLECTORS_MANAGE',
+
+    PICKUP_CREATE:
+        'PICKUP_CREATE',
+
+    PICKUP_SCHEDULE:
+        'PICKUP_SCHEDULE',
+
+    PICKUP_ASSIGN:
+        'PICKUP_ASSIGN',
+
+    PICKUP_VIEW_OWN:
+        'PICKUP_VIEW_OWN',
+
+    DISTRIBUTION_CREATE:
+        'DISTRIBUTION_CREATE',
+
+    DISTRIBUTION_UPDATE:
+        'DISTRIBUTION_UPDATE',
+
+    DISTRIBUTION_COMPLETE:
+        'DISTRIBUTION_COMPLETE',
+
+    DISTRIBUTION_VIEW_OWN:
+        'DISTRIBUTION_VIEW_OWN',
+
+    NGO_REPORTS_VIEW:
+        'NGO_REPORTS_VIEW',
+
+
+    // Collector permissions
+
+    COLLECTOR_DASHBOARD_VIEW:
+        'COLLECTOR_DASHBOARD_VIEW',
+
+    ASSIGNMENTS_VIEW:
+        'ASSIGNMENTS_VIEW',
+
+    ASSIGNMENT_ACCEPT:
+        'ASSIGNMENT_ACCEPT',
+
+    ASSIGNMENT_DECLINE:
+        'ASSIGNMENT_DECLINE',
+
+    PICKUP_ARRIVAL_CONFIRM:
+        'PICKUP_ARRIVAL_CONFIRM',
+
+    FOOD_INSPECTION_SUBMIT:
+        'FOOD_INSPECTION_SUBMIT',
+
+    HANDOVER_OTP_VERIFY:
+        'HANDOVER_OTP_VERIFY',
+
+    TRANSPORT_START:
+        'TRANSPORT_START',
+
+    DELIVERY_CONFIRM:
+        'DELIVERY_CONFIRM',
+
+    INCIDENT_REPORT:
+        'INCIDENT_REPORT',
+
+    COLLECTION_HISTORY_VIEW:
+        'COLLECTION_HISTORY_VIEW',
+
+    // Additional NGO Pickup Permissions
+
+    PICKUP_RESCHEDULE:
+        'PICKUP_RESCHEDULE',
+
+    PICKUP_CANCEL:
+        'PICKUP_CANCEL',
+
+    PICKUP_ASSIGNMENT_REVOKE:
+        'PICKUP_ASSIGNMENT_REVOKE',
+
+    FOOD_RECEIPT_CONFIRM:
+        'FOOD_RECEIPT_CONFIRM',
+
+    RECEIPT_INVENTORY_VIEW:
+        'RECEIPT_INVENTORY_VIEW',
+
+    RECEIPT_INVENTORY_MANAGE:
+        'RECEIPT_INVENTORY_MANAGE',
+
+
+    // Additional Distribution Permissions
+
+    DISTRIBUTION_PLAN:
+        'DISTRIBUTION_PLAN',
+
+    DISTRIBUTION_START:
+        'DISTRIBUTION_START',
+
+    DISTRIBUTION_PROGRESS_RECORD:
+        'DISTRIBUTION_PROGRESS_RECORD',
+
+    DISTRIBUTION_QUANTITY_RESOLVE:
+        'DISTRIBUTION_QUANTITY_RESOLVE',
+
+    DISTRIBUTION_EVIDENCE_ADD:
+        'DISTRIBUTION_EVIDENCE_ADD',
+
+    DISTRIBUTION_CLOSE:
+        'DISTRIBUTION_CLOSE',
+
+    DISTRIBUTION_CANCEL:
+        'DISTRIBUTION_CANCEL',
+
+
+    // Incident Management
+
+    INCIDENT_VIEW_OWN:
+        'INCIDENT_VIEW_OWN',
+
+    INCIDENT_RESOLVE:
+        'INCIDENT_RESOLVE',
+
+} as const;
+
+
+/**
+ * Supported permission identifiers.
+ */
+export type Permission =
+    typeof PERMISSIONS[keyof typeof PERMISSIONS];
+
+
+/**
+ * Permissions shared by all account roles.
+ */
+export const COMMON_PERMISSIONS:
+    readonly Permission[] = [
+
+        PERMISSIONS.PROFILE_VIEW,
+
+        PERMISSIONS.PROFILE_UPDATE,
+
+        PERMISSIONS.NOTIFICATIONS_VIEW,
+
+        PERMISSIONS.NOTIFICATIONS_MANAGE,
+
+    ];
+
+
+/**
+ * Baseline role permission mappings.
+ *
+ * These mappings support frontend presentation
+ * and Mock API development.
+ *
+ * They are not an authorization boundary.
+ */
+export const ROLE_PERMISSIONS:
+    Readonly<Record<UserRole, readonly Permission[]>> = {
+
+    ADMIN: [
+
+        ...COMMON_PERMISSIONS,
+
+        PERMISSIONS.ADMIN_DASHBOARD_VIEW,
+
+        PERMISSIONS.USERS_VIEW,
+
+        PERMISSIONS.USERS_MANAGE,
+
+        PERMISSIONS.NGO_VERIFICATION_REVIEW,
+
+        PERMISSIONS.NGO_VERIFICATION_APPROVE,
+
+        PERMISSIONS.NGO_VERIFICATION_REJECT,
+
+        PERMISSIONS.PLATFORM_DONATIONS_VIEW,
+
+        PERMISSIONS.DISPUTES_MANAGE,
+
+        PERMISSIONS.AUDIT_LOGS_VIEW,
+
+        PERMISSIONS.PLATFORM_REPORTS_VIEW,
+
+        PERMISSIONS.INCIDENT_RESOLVE,
+
+    ],
+
+
+    DONOR: [
+
+        ...COMMON_PERMISSIONS,
+
+        PERMISSIONS.DONOR_DASHBOARD_VIEW,
+
+        PERMISSIONS.DONATION_CREATE,
+
+        PERMISSIONS.DONATION_VIEW_OWN,
+
+        PERMISSIONS.DONATION_UPDATE,
+
+        PERMISSIONS.DONATION_PUBLISH,
+
+        PERMISSIONS.DONATION_CANCEL,
+
+        PERMISSIONS.DONATION_DELETE_DRAFT,
+
+        PERMISSIONS.DONATION_REQUESTS_VIEW,
+
+        PERMISSIONS.FOOD_REQUEST_APPROVE,
+
+        PERMISSIONS.FOOD_REQUEST_REJECT,
+
+        PERMISSIONS.ALLOCATION_VIEW_OWN,
+
+        PERMISSIONS.DONOR_PICKUPS_VIEW,
+
+        PERMISSIONS.HANDOVER_OTP_GENERATE,
+
+        PERMISSIONS.INCIDENT_VIEW_OWN,
+
+        PERMISSIONS.INCIDENT_REPORT,
+
+    ],
+
+
+    NGO: [
+
+        ...COMMON_PERMISSIONS,
+
+        PERMISSIONS.NGO_DASHBOARD_VIEW,
+
+        PERMISSIONS.NGO_PROFILE_MANAGE,
+
+        PERMISSIONS.NGO_VERIFICATION_SUBMIT,
+
+        PERMISSIONS.DONATION_DISCOVER,
+
+        PERMISSIONS.FOOD_REQUEST_CREATE,
+
+        PERMISSIONS.FOOD_REQUEST_VIEW_OWN,
+
+        PERMISSIONS.FOOD_REQUEST_CANCEL,
+
+        PERMISSIONS.ALLOCATION_VIEW_OWN,
+
+        PERMISSIONS.COLLECTORS_VIEW,
+
+        PERMISSIONS.COLLECTORS_INVITE,
+
+        PERMISSIONS.COLLECTORS_MANAGE,
+
+        PERMISSIONS.PICKUP_CREATE,
+
+        PERMISSIONS.PICKUP_SCHEDULE,
+
+        PERMISSIONS.PICKUP_ASSIGN,
+
+        PERMISSIONS.PICKUP_VIEW_OWN,
+
+        PERMISSIONS.DISTRIBUTION_CREATE,
+
+        PERMISSIONS.DISTRIBUTION_UPDATE,
+
+        PERMISSIONS.DISTRIBUTION_COMPLETE,
+
+        PERMISSIONS.DISTRIBUTION_VIEW_OWN,
+
+        PERMISSIONS.NGO_REPORTS_VIEW,
+
+        PERMISSIONS.PICKUP_RESCHEDULE,
+
+        PERMISSIONS.PICKUP_CANCEL,
+
+        PERMISSIONS.PICKUP_ASSIGNMENT_REVOKE,
+
+        PERMISSIONS.FOOD_RECEIPT_CONFIRM,
+
+        PERMISSIONS.RECEIPT_INVENTORY_VIEW,
+
+        PERMISSIONS.RECEIPT_INVENTORY_MANAGE,
+
+        PERMISSIONS.DISTRIBUTION_PLAN,
+
+        PERMISSIONS.DISTRIBUTION_START,
+
+        PERMISSIONS.DISTRIBUTION_PROGRESS_RECORD,
+
+        PERMISSIONS.DISTRIBUTION_QUANTITY_RESOLVE,
+
+        PERMISSIONS.DISTRIBUTION_EVIDENCE_ADD,
+
+        PERMISSIONS.DISTRIBUTION_CLOSE,
+
+        PERMISSIONS.DISTRIBUTION_CANCEL,
+
+        PERMISSIONS.INCIDENT_VIEW_OWN,
+
+        PERMISSIONS.INCIDENT_REPORT,
+
+        PERMISSIONS.INCIDENT_RESOLVE,
+
+    ],
+
+
+    COLLECTOR: [
+
+        ...COMMON_PERMISSIONS,
+
+        PERMISSIONS.COLLECTOR_DASHBOARD_VIEW,
+
+        PERMISSIONS.ASSIGNMENTS_VIEW,
+
+        PERMISSIONS.ASSIGNMENT_ACCEPT,
+
+        PERMISSIONS.ASSIGNMENT_DECLINE,
+
+        PERMISSIONS.PICKUP_ARRIVAL_CONFIRM,
+
+        PERMISSIONS.FOOD_INSPECTION_SUBMIT,
+
+        PERMISSIONS.HANDOVER_OTP_VERIFY,
+
+        PERMISSIONS.TRANSPORT_START,
+
+        PERMISSIONS.DELIVERY_CONFIRM,
+
+        PERMISSIONS.INCIDENT_REPORT,
+
+        PERMISSIONS.COLLECTION_HISTORY_VIEW,
+
+        PERMISSIONS.INCIDENT_VIEW_OWN,
+
+    ],
+
+};
+
+
+/**
+ * Returns a copy of baseline permissions
+ * for the supplied role.
+ */
+export function getRolePermissions(
+    role: UserRole,
+): readonly Permission[] {
+
+    return [...ROLE_PERMISSIONS[role]];
+
+}
+
+
+/**
+ * Checks whether a supplied permission
+ * collection includes the required permission.
+ */
+export function hasPermission(
+    permissions: readonly Permission[],
+    required: Permission,
+): boolean {
+
+    return permissions.includes(required);
+
+}
+
+
+/**
+ * Checks whether all required permissions
+ * are present.
+ */
+export function hasAllPermissions(
+    permissions: readonly Permission[],
+    required: readonly Permission[],
+): boolean {
+
+    return required.every(
+        permission => permissions.includes(permission),
+    );
+
+}
+
+
+/**
+ * Checks whether at least one required
+ * permission is present.
+ */
+export function hasAnyPermission(
+    permissions: readonly Permission[],
+    required: readonly Permission[],
+): boolean {
+
+    return required.some(
+        permission => permissions.includes(permission),
+    );
+
+}

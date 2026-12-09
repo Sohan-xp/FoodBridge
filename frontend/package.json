@@ -1,17 +1,21 @@
 {
   "name": "foodbridge",
   "version": "0.0.0",
-"scripts": {
-  "ng": "ng",
-  "start": "ng serve --configuration=development",
-  "start:dev": "ng serve --configuration=development",
-  "start:integration": "ng serve --configuration=integration",
-  "build": "ng build --configuration=production",
-  "build:dev": "ng build --configuration=development",
-  "build:integration": "ng build --configuration=integration",
-  "watch": "ng build --watch --configuration=development",
-  "test": "ng test"
-},
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --configuration=development",
+    "start:dev": "ng serve --configuration=development",
+    "start:integration": "ng serve --configuration=integration",
+    "build": "ng build --configuration=production",
+    "build:dev": "ng build --configuration=development",
+    "build:integration": "ng build --configuration=integration",
+    "watch": "ng build --watch --configuration=development",
+    "test": "ng test",
+    "verify:api:dev": "ng build --configuration=development --output-path=dist/verify-development --stats-json && node scripts/verify-api-bundle.mjs development dist/verify-development",
+    "verify:api:integration": "ng build --configuration=integration --output-path=dist/verify-integration --stats-json && node scripts/verify-api-bundle.mjs integration dist/verify-integration",
+    "verify:api:production": "ng build --configuration=production --output-path=dist/verify-production --stats-json && node scripts/verify-api-bundle.mjs production dist/verify-production",
+    "verify:api": "npm run verify:api:dev && npm run verify:api:integration && npm run verify:api:production"
+  },
   "private": true,
   "packageManager": "npm@10.9.2",
   "dependencies": {

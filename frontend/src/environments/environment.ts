@@ -1,6 +1,10 @@
-import type { AppEnvironment } from './environment.model';
+import type {
+    AppEnvironment,
+} from './environment.model';
+
 
 export const environment: AppEnvironment = {
+
     production: true,
 
     environmentName: 'production',
@@ -18,10 +22,17 @@ export const environment: AppEnvironment = {
     apiTimeout: 15000,
 
     features: {
+
         pwa: false,
+
         offlineDrafts: false,
+
         maps: false,
+
         notifications: false,
+
         analytics: false,
+
     },
+
 };
