@@ -1,0 +1,211 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — LIGHT THEME
+ * ============================================================
+ *
+ * Task: FE-006.09
+ * Framework: Tailwind CSS v4
+ *
+ * Default application theme.
+ *
+ * Contains runtime semantic colour values.
+ * Primitive colours are defined in tokens/colors.css.
+ * Tailwind mappings are defined in tokens/semantic-colors.css.
+ *
+ * ============================================================
+ */
+
+:root,
+[data-theme="light"] {
+
+    /* Native browser appearance */
+
+    color-scheme: light;
+
+
+    /* ========================================================
+       01. BRAND
+       ======================================================== */
+
+    --fb-brand-primary: var(--color-brand-900);
+    --fb-brand-secondary: var(--color-brand-700);
+    --fb-brand-accent: var(--color-lime-300);
+
+
+    /* ========================================================
+       02. SURFACES
+       ======================================================== */
+
+    --fb-surface-page: var(--color-neutral-50);
+    --fb-surface-card: var(--color-white);
+    --fb-surface-elevated: var(--color-white);
+    --fb-surface-subtle: var(--color-neutral-100);
+    --fb-surface-muted: var(--color-neutral-200);
+    --fb-surface-selected: var(--color-mint-100);
+    --fb-surface-hover: var(--color-brand-50);
+    --fb-surface-brand: var(--color-brand-900);
+    --fb-surface-inverse: var(--color-brand-950);
+    --fb-surface-disabled: var(--color-neutral-100);
+
+    --fb-surface-overlay: rgb(8 30 27 / 55%);
+
+
+    /* ========================================================
+       03. CONTENT AND TYPOGRAPHY
+       ======================================================== */
+
+    --fb-text-primary: var(--color-brand-900);
+    --fb-text-secondary: var(--color-neutral-800);
+    --fb-text-muted: var(--color-neutral-700);
+    --fb-text-subtle: var(--color-neutral-600);
+
+    --fb-text-inverse: var(--color-white);
+    --fb-text-inverse-muted: var(--color-mint-100);
+
+    --fb-text-disabled: var(--color-neutral-500);
+    --fb-text-link: var(--color-brand-700);
+    --fb-text-link-hover: var(--color-brand-900);
+
+
+    /* ========================================================
+       04. BORDERS
+       ======================================================== */
+
+    --fb-border-default: var(--color-neutral-200);
+    --fb-border-subtle: var(--color-neutral-100);
+    --fb-border-strong: var(--color-neutral-400);
+
+    --fb-border-input: var(--color-neutral-500);
+    --fb-border-selected: var(--color-brand-600);
+    --fb-border-focus: var(--color-brand-700);
+    --fb-border-disabled: var(--color-neutral-200);
+    --fb-border-invalid: #b91c1c;
+
+
+    /* ========================================================
+       05. PRIMARY ACTION
+       ======================================================== */
+
+    --fb-action-primary: var(--color-brand-700);
+    --fb-action-primary-hover: var(--color-brand-800);
+    --fb-action-primary-active: var(--color-brand-900);
+    --fb-action-primary-content: var(--color-white);
+
+
+    /* ========================================================
+       06. SECONDARY ACTION
+       ======================================================== */
+
+    --fb-action-secondary: var(--color-mint-100);
+    --fb-action-secondary-hover: var(--color-mint-200);
+    --fb-action-secondary-active: var(--color-mint-300);
+    --fb-action-secondary-content: var(--color-brand-900);
+
+
+    /* ========================================================
+       07. ACCENT ACTION
+       ======================================================== */
+
+    --fb-action-accent: var(--color-lime-300);
+    --fb-action-accent-hover: var(--color-lime-400);
+    --fb-action-accent-active: var(--color-lime-500);
+    --fb-action-accent-content: var(--color-brand-900);
+
+
+    /* ========================================================
+       08. GHOST ACTION
+       ======================================================== */
+
+    --fb-action-ghost: transparent;
+    --fb-action-ghost-hover: var(--color-neutral-100);
+    --fb-action-ghost-active: var(--color-neutral-200);
+    --fb-action-ghost-content: var(--color-brand-900);
+
+
+    /* ========================================================
+       09. DANGER ACTION
+       ======================================================== */
+
+    --fb-action-danger: #b91c1c;
+    --fb-action-danger-hover: #991b1b;
+    --fb-action-danger-active: #7f1d1d;
+    --fb-action-danger-content: var(--color-white);
+
+
+    /* ========================================================
+       10. DISABLED ACTION
+       ======================================================== */
+
+    --fb-action-disabled: var(--color-neutral-200);
+    --fb-action-disabled-content: var(--color-neutral-500);
+
+
+    /* ========================================================
+       11. FOCUS
+       ======================================================== */
+
+    --fb-focus-ring: var(--color-brand-700);
+    --fb-focus-ring-inverse: var(--color-lime-300);
+    --fb-focus-offset: var(--color-white);
+
+
+    /* ========================================================
+       12. SUCCESS
+       ======================================================== */
+
+    --fb-status-success: #166534;
+    --fb-status-success-bg: #dcfce7;
+    --fb-status-success-border: #86efac;
+    --fb-status-success-strong: #15803d;
+
+
+    /* ========================================================
+       13. WARNING
+       ======================================================== */
+
+    --fb-status-warning: #92400e;
+    --fb-status-warning-bg: #fef3c7;
+    --fb-status-warning-border: #fcd34d;
+    --fb-status-warning-strong: #b45309;
+
+
+    /* ========================================================
+       14. DANGER
+       ======================================================== */
+
+    --fb-status-danger: #991b1b;
+    --fb-status-danger-bg: #fee2e2;
+    --fb-status-danger-border: #fca5a5;
+    --fb-status-danger-strong: #b91c1c;
+
+
+    /* ========================================================
+       15. INFORMATION
+       ======================================================== */
+
+    --fb-status-info: #1d4ed8;
+    --fb-status-info-bg: #dbeafe;
+    --fb-status-info-border: #93c5fd;
+    --fb-status-info-strong: #1d4ed8;
+
+
+    /* ========================================================
+       16. NEUTRAL STATUS
+       ======================================================== */
+
+    --fb-status-neutral: var(--color-neutral-700);
+    --fb-status-neutral-bg: var(--color-neutral-100);
+    --fb-status-neutral-border: var(--color-neutral-300);
+    --fb-status-neutral-strong: var(--color-neutral-800);
+
+
+    /* ========================================================
+       17. BRAND STATUS
+       ======================================================== */
+
+    --fb-status-brand: var(--color-brand-800);
+    --fb-status-brand-bg: var(--color-mint-100);
+    --fb-status-brand-border: var(--color-mint-300);
+    --fb-status-brand-strong: var(--color-brand-700);
+
+}

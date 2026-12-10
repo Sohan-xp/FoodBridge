@@ -30,6 +30,7 @@
               }
             ],
             "styles": [
+              "src/tailwind.css",
               "src/styles.scss"
             ]
           },
@@ -61,6 +62,10 @@
                 {
                   "replace": "src/app/core/config/http.providers.ts",
                   "with": "src/app/core/config/http.providers.development.ts"
+                },
+                {
+                  "replace": "src/app/core/config/development.routes.ts",
+                  "with": "src/app/core/config/development.routes.development.ts"
                 }
               ]
             },

@@ -1,0 +1,91 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — BORDER & RADIUS TOKENS
+ * ============================================================
+ *
+ * Task: FE-006.07
+ * Framework: Tailwind CSS v4
+ *
+ * Establishes consistent border widths, focus outlines
+ * and component corner radii.
+ *
+ * ============================================================
+ */
+
+
+/* ============================================================
+   01. BORDER AND OUTLINE DIMENSIONS
+   ============================================================ */
+
+:root {
+
+    /* Standard structural border */
+
+    --fb-border-width-default: 1px;
+
+
+    /* Strong or selected border */
+
+    --fb-border-width-strong: 2px;
+
+
+    /* Accessible keyboard focus outline */
+
+    --fb-focus-outline-width: 2px;
+
+    --fb-focus-outline-offset: 2px;
+
+
+    /* Decorative accent border */
+
+    --fb-border-width-accent: 4px;
+
+}
+
+
+/* ============================================================
+   02. COMPONENT RADIUS TOKENS
+   ============================================================ */
+
+@theme static {
+
+    /* Checkbox */
+
+    --radius-checkbox: 0.25rem;      /* 4px */
+
+
+    /* Small UI elements */
+
+    --radius-small: 0.375rem;        /* 6px */
+
+
+    /* Buttons, inputs and dropdown triggers */
+
+    --radius-control: 0.625rem;      /* 10px */
+
+
+    /* Dropdown panels and compact containers */
+
+    --radius-panel: 0.75rem;         /* 12px */
+
+
+    /* Standard dashboard and content cards */
+
+    --radius-card: 1rem;             /* 16px */
+
+
+    /* Modal and dialog surfaces */
+
+    --radius-dialog: 1.25rem;         /* 20px */
+
+
+    /* Feature and marketing cards */
+
+    --radius-feature: 1.5rem;        /* 24px */
+
+
+    /* Hero banners and large feature surfaces */
+
+    --radius-hero: 2rem;             /* 32px */
+
+}

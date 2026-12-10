@@ -1,0 +1,203 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — SEMANTIC COLOUR MAPPINGS
+ * ============================================================
+ *
+ * Task: FE-006.09
+ * Framework: Tailwind CSS v4
+ *
+ * Connects runtime theme variables to Tailwind utilities.
+ *
+ * Runtime colour values belong in styles/themes/.
+ *
+ * Do not define theme-specific colour values here.
+ *
+ * ============================================================
+ */
+
+@theme inline {
+
+    /* ========================================================
+       01. BRAND
+       ======================================================== */
+
+    --color-brand-primary: var(--fb-brand-primary);
+    --color-brand-secondary: var(--fb-brand-secondary);
+    --color-brand-accent: var(--fb-brand-accent);
+
+
+    /* ========================================================
+       02. SURFACES
+       ======================================================== */
+
+    --color-surface-page: var(--fb-surface-page);
+    --color-surface-card: var(--fb-surface-card);
+    --color-surface-elevated: var(--fb-surface-elevated);
+    --color-surface-subtle: var(--fb-surface-subtle);
+    --color-surface-muted: var(--fb-surface-muted);
+    --color-surface-selected: var(--fb-surface-selected);
+    --color-surface-hover: var(--fb-surface-hover);
+    --color-surface-brand: var(--fb-surface-brand);
+    --color-surface-inverse: var(--fb-surface-inverse);
+    --color-surface-disabled: var(--fb-surface-disabled);
+    --color-surface-overlay: var(--fb-surface-overlay);
+
+
+    /* ========================================================
+       03. CONTENT
+       ======================================================== */
+
+    --color-content-primary: var(--fb-text-primary);
+    --color-content-secondary: var(--fb-text-secondary);
+    --color-content-muted: var(--fb-text-muted);
+    --color-content-subtle: var(--fb-text-subtle);
+
+    --color-content-inverse: var(--fb-text-inverse);
+    --color-content-inverse-muted: var(--fb-text-inverse-muted);
+
+    --color-content-disabled: var(--fb-text-disabled);
+    --color-content-link: var(--fb-text-link);
+    --color-content-link-hover: var(--fb-text-link-hover);
+
+
+    /* ========================================================
+       04. BORDERS
+       ======================================================== */
+
+    --color-border-default: var(--fb-border-default);
+    --color-border-subtle: var(--fb-border-subtle);
+    --color-border-strong: var(--fb-border-strong);
+    --color-border-input: var(--fb-border-input);
+    --color-border-selected: var(--fb-border-selected);
+    --color-border-focus: var(--fb-border-focus);
+    --color-border-disabled: var(--fb-border-disabled);
+    --color-border-invalid: var(--fb-border-invalid);
+
+
+    /* ========================================================
+       05. PRIMARY ACTION
+       ======================================================== */
+
+    --color-action-primary: var(--fb-action-primary);
+    --color-action-primary-hover: var(--fb-action-primary-hover);
+    --color-action-primary-active: var(--fb-action-primary-active);
+    --color-action-primary-content: var(--fb-action-primary-content);
+
+
+    /* ========================================================
+       06. SECONDARY ACTION
+       ======================================================== */
+
+    --color-action-secondary: var(--fb-action-secondary);
+    --color-action-secondary-hover: var(--fb-action-secondary-hover);
+    --color-action-secondary-active: var(--fb-action-secondary-active);
+    --color-action-secondary-content: var(--fb-action-secondary-content);
+
+
+    /* ========================================================
+       07. ACCENT ACTION
+       ======================================================== */
+
+    --color-action-accent: var(--fb-action-accent);
+    --color-action-accent-hover: var(--fb-action-accent-hover);
+    --color-action-accent-active: var(--fb-action-accent-active);
+    --color-action-accent-content: var(--fb-action-accent-content);
+
+
+    /* ========================================================
+       08. GHOST ACTION
+       ======================================================== */
+
+    --color-action-ghost: var(--fb-action-ghost);
+    --color-action-ghost-hover: var(--fb-action-ghost-hover);
+    --color-action-ghost-active: var(--fb-action-ghost-active);
+    --color-action-ghost-content: var(--fb-action-ghost-content);
+
+
+    /* ========================================================
+       09. DANGER ACTION
+       ======================================================== */
+
+    --color-action-danger: var(--fb-action-danger);
+    --color-action-danger-hover: var(--fb-action-danger-hover);
+    --color-action-danger-active: var(--fb-action-danger-active);
+    --color-action-danger-content: var(--fb-action-danger-content);
+
+
+    /* ========================================================
+       10. DISABLED ACTION
+       ======================================================== */
+
+    --color-action-disabled: var(--fb-action-disabled);
+    --color-action-disabled-content: var(--fb-action-disabled-content);
+
+
+    /* ========================================================
+       11. FOCUS
+       ======================================================== */
+
+    --color-focus-ring: var(--fb-focus-ring);
+    --color-focus-ring-inverse: var(--fb-focus-ring-inverse);
+    --color-focus-offset: var(--fb-focus-offset);
+
+
+    /* ========================================================
+       12. SUCCESS
+       ======================================================== */
+
+    --color-status-success: var(--fb-status-success);
+    --color-status-success-bg: var(--fb-status-success-bg);
+    --color-status-success-border: var(--fb-status-success-border);
+    --color-status-success-strong: var(--fb-status-success-strong);
+
+
+    /* ========================================================
+       13. WARNING
+       ======================================================== */
+
+    --color-status-warning: var(--fb-status-warning);
+    --color-status-warning-bg: var(--fb-status-warning-bg);
+    --color-status-warning-border: var(--fb-status-warning-border);
+    --color-status-warning-strong: var(--fb-status-warning-strong);
+
+
+    /* ========================================================
+       14. DANGER
+       ======================================================== */
+
+    --color-status-danger: var(--fb-status-danger);
+    --color-status-danger-bg: var(--fb-status-danger-bg);
+    --color-status-danger-border: var(--fb-status-danger-border);
+    --color-status-danger-strong: var(--fb-status-danger-strong);
+
+
+    /* ========================================================
+       15. INFORMATION
+       ======================================================== */
+
+    --color-status-info: var(--fb-status-info);
+    --color-status-info-bg: var(--fb-status-info-bg);
+    --color-status-info-border: var(--fb-status-info-border);
+    --color-status-info-strong: var(--fb-status-info-strong);
+
+
+    /* ========================================================
+       16. NEUTRAL STATUS
+       ======================================================== */
+
+    --color-status-neutral: var(--fb-status-neutral);
+    --color-status-neutral-bg: var(--fb-status-neutral-bg);
+    --color-status-neutral-border: var(--fb-status-neutral-border);
+    --color-status-neutral-strong: var(--fb-status-neutral-strong);
+
+
+    /* ========================================================
+       17. BRAND STATUS
+       ======================================================== */
+
+    --color-status-brand: var(--fb-status-brand);
+    --color-status-brand-bg: var(--fb-status-brand-bg);
+    --color-status-brand-border: var(--fb-status-brand-border);
+    --color-status-brand-strong: var(--fb-status-brand-strong);
+
+}

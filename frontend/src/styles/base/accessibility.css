@@ -1,0 +1,170 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — GLOBAL ACCESSIBILITY STYLES
+ * ============================================================
+ *
+ * Task: FE-006.10
+ *
+ * Provides:
+ *
+ * - Visible keyboard focus
+ * - Inverse-surface focus support
+ * - Skip-to-content navigation
+ * - Reduced-motion support
+ * - Forced-colour compatibility
+ *
+ * ============================================================
+ */
+
+
+/* ============================================================
+   01. GLOBAL KEYBOARD FOCUS
+   ============================================================ */
+
+@layer base {
+
+    :where(:focus-visible) {
+        outline:
+            var(--fb-focus-outline-width) solid var(--fb-focus-ring);
+
+        outline-offset:
+            var(--fb-focus-outline-offset);
+    }
+
+}
+
+
+/* ============================================================
+   02. SHARED ACCESSIBILITY COMPONENTS
+   ============================================================ */
+
+@layer components {
+
+    /**
+     * Focus indicator for dark brand surfaces.
+     *
+     * Apply to a dark container when its interactive
+     * descendants require an inverse focus colour.
+     */
+
+    .fb-focus-inverse {
+        --fb-focus-ring: var(--fb-focus-ring-inverse);
+    }
+
+
+    /**
+     * Skip-to-content link.
+     *
+     * Hidden visually until focused.
+     * Remains accessible through keyboard navigation.
+     */
+
+    .fb-skip-link {
+        position: fixed;
+
+        inset-block-start: calc(var(--fb-safe-area-top) + 1rem);
+
+        inset-inline-start: calc(var(--fb-safe-area-left) + 1rem);
+
+        z-index: 1000;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-height: var(--fb-touch-target-min);
+
+        max-width: calc(100% - var(--fb-safe-area-left) - var(--fb-safe-area-right) - 2rem);
+
+        padding: 0.75rem 1rem;
+
+        border-radius: var(--radius-control);
+
+        background-color: var(--fb-action-primary);
+        color: var(--fb-action-primary-content);
+
+        font-family: var(--font-sans);
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-semibold);
+
+        text-decoration: none;
+
+        box-shadow: var(--fb-shadow-floating);
+
+        transform: translateY(calc(-100% - var(--fb-safe-area-top) - 2rem));
+    }
+
+
+    .fb-skip-link:focus {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ============================================================
+   03. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    @layer base {
+
+        html {
+            scroll-behavior: auto;
+        }
+
+    }
+
+
+    @layer components {
+
+        /**
+         * Opt-in class for non-essential decorative motion.
+         */
+
+        .fb-motion-decorative,
+        .fb-motion-decorative::before,
+        .fb-motion-decorative::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+    }
+
+}
+
+
+/* ============================================================
+   04. FORCED-COLOUR ACCESSIBILITY
+   ============================================================ */
+
+@media (forced-colors: active) {
+
+    @layer base {
+
+        :where(:focus-visible) {
+            outline:
+                var(--fb-focus-outline-width) solid Highlight;
+
+            outline-offset:
+                var(--fb-focus-outline-offset);
+        }
+
+    }
+
+
+    @layer components {
+
+        .fb-skip-link {
+            border: 1px solid ButtonText;
+
+            background-color: ButtonFace;
+            color: ButtonText;
+
+            box-shadow: none;
+        }
+
+    }
+
+}

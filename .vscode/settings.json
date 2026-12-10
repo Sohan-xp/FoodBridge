@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "tailwind.css": "tailwindcss",
+        "**/styles/tokens/*.css": "tailwindcss",
+        "**/styles/themes/*.css": "tailwindcss"
+    },
+    "editor.quickSuggestions": {
+        "strings": "on"
+    }
+}

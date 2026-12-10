@@ -1,0 +1,1825 @@
+<div class="min-h-dvh bg-surface-page text-content-primary">
+
+    <!-- ACCESSIBLE SKIP NAVIGATION -->
+
+    <a href="#design-system-content" class="fb-skip-link" (click)="skipToContent($event)">
+        Skip to design system content
+    </a>
+
+
+    <!-- PAGE HEADER -->
+
+    <header class="border-b border-border-default
+                   bg-surface-card">
+
+        <div class="fb-container-public">
+
+            <div class="flex min-h-header-mobile
+                        flex-wrap items-center
+                        justify-between gap-3 py-3
+                        lg:min-h-header-desktop">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="flex size-11 shrink-0
+                                items-center justify-center
+                                rounded-control bg-brand-900
+                                text-lime-300">
+
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <p class="font-heading text-xl font-bold">
+                            FoodBridge
+                        </p>
+
+                        <p class="text-xs text-content-muted">
+                            Design system
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flex flex-wrap items-center gap-3">
+
+                    <span class="rounded-full
+                                 border border-status-warning-border
+                                 bg-status-warning-bg
+                                 px-3 py-1 text-xs font-medium
+                                 text-status-warning">
+
+                        Development only
+
+                    </span>
+
+                    <a routerLink="/" class="inline-flex min-h-control-md
+                               items-center rounded-control
+                               border border-border-input
+                               px-4 text-sm font-medium
+                               hover:bg-surface-hover">
+
+                        Back to website
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="design-system-content" tabindex="-1" class="fb-container-public">
+
+        <div class="fb-dashboard-page">
+
+
+            <!-- INTRODUCTION -->
+
+            <section class="relative overflow-hidden
+                            rounded-feature
+                            bg-brand-900
+                            p-card-default
+                            text-white
+                            md:p-10
+                            fb-focus-inverse">
+
+                <div aria-hidden="true" class="pointer-events-none absolute
+                           -right-24 -top-24
+                           size-80 rounded-full
+                           border border-brand-700">
+                </div>
+
+                <div aria-hidden="true" class="pointer-events-none absolute
+                           -bottom-32 right-12
+                           size-96 rounded-full
+                           border border-brand-700">
+                </div>
+
+                <div class="relative max-w-3xl">
+
+                    <p class="text-xs font-semibold
+                              tracking-widest text-lime-300">
+
+                        FOODBRIDGE · DESIGN SYSTEM V0.1
+
+                    </p>
+
+                    <h1 class="mt-4 font-heading text-3xl
+                               font-extrabold tracking-tight
+                               xs:text-4xl lg:text-5xl">
+
+                        A unified visual language
+                        for FoodBridge.
+
+                    </h1>
+
+                    <p class="mt-4 max-w-2xl
+                              text-base leading-relaxed
+                              text-mint-100">
+
+                        Explore the foundations behind our food
+                        rescue network. Every specimen uses our
+                        shared design tokens, accessible typography
+                        and theme-aware styling.
+
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap gap-2">
+
+                        @for (
+                        label of [
+                        'Angular 21',
+                        'Tailwind CSS v4',
+                        'Theme-aware',
+                        'Mobile-first'
+                        ];
+                        track label
+                        ) {
+
+                        <span class="rounded-full
+                                         border border-brand-700
+                                         bg-brand-800
+                                         px-3 py-1.5
+                                         text-xs text-mint-100">
+
+                            {{ label }}
+
+                        </span>
+
+                        }
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 01. THEME MANAGEMENT -->
+
+            <section aria-labelledby="theme-heading" class="rounded-card border
+                       border-border-default
+                       bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <div class="fb-page-header">
+
+                    <div class="fb-page-header-content">
+
+                        <p class="text-xs font-semibold
+                                  tracking-wide text-content-link">
+                            01 / APPEARANCE
+                        </p>
+
+                        <h2 id="theme-heading" class="mt-2 font-heading text-2xl
+                                   font-bold">
+
+                            Theme management
+
+                        </h2>
+
+                        <p class="mt-2 text-sm text-content-muted">
+                            All semantic specimens respond to
+                            the active application theme.
+                        </p>
+
+                    </div>
+
+                    <span class="rounded-full
+                                 bg-status-brand-bg
+                                 px-3 py-1.5 text-sm font-medium
+                                 text-status-brand">
+
+                        Active: {{ theme.resolvedTheme() }}
+
+                    </span>
+
+                </div>
+
+                <div class="mt-6 max-w-lg">
+
+                    <fb-theme-switcher></fb-theme-switcher>
+
+                </div>
+
+                <div class="mt-6 grid gap-3
+                            sm:grid-cols-2 lg:grid-cols-3">
+
+                    <div class="rounded-panel
+                                bg-surface-subtle p-4">
+
+                        <p class="text-xs text-content-muted">
+                            Saved preference
+                        </p>
+
+                        <p class="mt-1 font-semibold capitalize">
+                            {{ theme.preference() }}
+                        </p>
+
+                    </div>
+
+                    <div class="rounded-panel
+                                bg-surface-subtle p-4">
+
+                        <p class="text-xs text-content-muted">
+                            Resolved appearance
+                        </p>
+
+                        <p class="mt-1 font-semibold capitalize">
+                            {{ theme.resolvedTheme() }}
+                        </p>
+
+                    </div>
+
+                    <div class="rounded-panel
+                                bg-surface-subtle p-4">
+
+                        <p class="text-xs text-content-muted">
+                            Device appearance
+                        </p>
+
+                        <p class="mt-1 font-semibold">
+                            {{ theme.systemDark() ? 'Dark' : 'Light' }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 02. COLOUR FOUNDATIONS -->
+
+            <section aria-labelledby="colour-heading" class="rounded-card border
+                       border-border-default
+                       bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    02 / COLOURS
+                </p>
+
+                <h2 id="colour-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Primitive colour palettes
+
+                </h2>
+
+                <p class="mt-2 text-sm text-content-muted">
+                    Five colour scales, plus absolute black
+                    and white. These colours remain constant
+                    across application themes.
+                </p>
+
+                <div class="mt-6 space-y-6">
+
+                    @for (group of colourGroups; track group.name) {
+
+                    <div>
+
+                        <h3 class="mb-3 font-heading
+                                       text-lg font-semibold">
+
+                            {{ group.name }}
+
+                        </h3>
+
+                        <div class="grid grid-cols-3 gap-3
+                                        xs:grid-cols-5
+                                        sm:grid-cols-6
+                                        xl:grid-cols-11">
+
+                            @for (
+                            swatch of group.swatches;
+                            track swatch.token
+                            ) {
+
+                            <figure class="min-w-0">
+
+                                <div class="h-14 rounded-control
+                                                   border
+                                                   border-border-default
+                                                   sm:h-16" [class]="swatch.className" [attr.title]="swatch.token">
+
+                                </div>
+
+                                <figcaption class="mt-2 text-center
+                                                   text-xs font-medium
+                                                   tabular-nums">
+
+                                    {{ swatch.label }}
+
+                                </figcaption>
+
+                            </figure>
+
+                            }
+
+                        </div>
+
+                    </div>
+
+                    }
+
+                </div>
+
+                <div class="mt-8 border-t
+                            border-border-default pt-6">
+
+                    <h3 class="font-heading text-xl
+                               font-semibold">
+
+                        Semantic surfaces
+
+                    </h3>
+
+                    <p class="mt-2 text-sm text-content-muted">
+                        These values change when the active
+                        application theme changes.
+                    </p>
+
+                    <div class="mt-4 grid grid-cols-2 gap-3
+                                sm:grid-cols-3
+                                lg:grid-cols-5">
+
+                        @for (surface of surfaces; track surface.label) {
+
+                        <figure class="min-w-0">
+
+                            <div class="h-16 rounded-control
+                                           border border-border-default" [class]="surface.className">
+                            </div>
+
+                            <figcaption class="mt-2 text-sm">
+
+                                {{ surface.label }}
+
+                            </figcaption>
+
+                            <p class="mt-1 break-all
+                                          font-mono text-xs
+                                          text-content-muted">
+
+                                {{ surface.className }}
+
+                            </p>
+
+                        </figure>
+
+                        }
+
+                    </div>
+
+                    <div class="mt-6 rounded-panel
+                                bg-surface-subtle p-5
+                                space-y-3">
+
+                        <p class="font-semibold text-content-primary">
+                            Primary content
+                        </p>
+
+                        <p class="text-content-secondary">
+                            Secondary content
+                        </p>
+
+                        <p class="text-content-muted">
+                            Muted supporting content
+                        </p>
+
+                        <p class="text-content-subtle">
+                            Subtle metadata and placeholders
+                        </p>
+
+                        <p class="font-medium text-content-link">
+                            Semantic link colour
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 03. TYPOGRAPHY -->
+
+            <section aria-labelledby="typography-heading" class="rounded-card border
+                       border-border-default
+                       bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    03 / TYPOGRAPHY
+                </p>
+
+                <h2 id="typography-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Typography system
+
+                </h2>
+
+                <div class="mt-6 grid gap-4 md:grid-cols-2">
+
+                    <article class="rounded-feature
+                                    bg-surface-brand
+                                    p-card-default
+                                    text-content-inverse">
+
+                        <p class="text-sm text-content-inverse-muted">
+                            Heading typeface
+                        </p>
+
+                        <p class="mt-4 font-heading text-7xl
+                                  font-extrabold leading-none">
+
+                            Aa
+
+                        </p>
+
+                        <p class="mt-6 font-heading text-2xl
+                                  font-bold">
+
+                            Plus Jakarta Sans
+
+                        </p>
+
+                        <p class="mt-2 text-sm
+                                  text-content-inverse-muted">
+
+                            Variable weight 200–800
+
+                        </p>
+
+                        <p class="mt-4 font-heading text-sm
+                                  break-all">
+
+                            ABCDEFGHIJKLMNOPQRSTUVWXYZ
+                            abcdefghijklmnopqrstuvwxyz
+                            0123456789
+
+                        </p>
+
+                    </article>
+
+                    <article class="rounded-feature
+                                    border border-border-default
+                                    bg-surface-subtle
+                                    p-card-default">
+
+                        <p class="text-sm text-content-muted">
+                            Application typeface
+                        </p>
+
+                        <p class="mt-4 font-sans text-7xl
+                                  font-bold leading-none">
+
+                            Aa
+
+                        </p>
+
+                        <p class="mt-6 font-sans text-2xl
+                                  font-bold">
+
+                            Inter
+
+                        </p>
+
+                        <p class="mt-2 text-sm text-content-muted">
+                            Variable weight 100–900
+                        </p>
+
+                        <p class="mt-4 break-all
+                                  font-sans text-sm">
+
+                            ABCDEFGHIJKLMNOPQRSTUVWXYZ
+                            abcdefghijklmnopqrstuvwxyz
+                            0123456789
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Typography scale -->
+
+                <div class="mt-8">
+
+                    <h3 class="font-heading text-xl font-semibold">
+                        Type scale
+                    </h3>
+
+                    <div class="mt-4 divide-y
+                                divide-border-default">
+
+                        @for (sample of typography; track sample.label) {
+
+                        <div class="grid gap-3 py-4
+                                        md:grid-cols-[180px_minmax(0,1fr)]
+                                        md:items-center">
+
+                            <div>
+
+                                <p class="text-sm font-medium">
+                                    {{ sample.label }}
+                                </p>
+
+                                <p class="mt-1 font-mono
+                                              text-xs text-content-muted">
+
+                                    {{ sample.size }}
+
+                                </p>
+
+                            </div>
+
+                            <p class="min-w-0 wrap-break-word
+                                           font-sans font-semibold" [class]="sample.className">
+
+                                FoodBridge
+
+                            </p>
+
+                        </div>
+
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <!-- Numerical typography -->
+
+                <div class="mt-8 border-t
+                            border-border-default pt-6">
+
+                    <h3 class="font-heading text-xl font-semibold">
+
+                        Operational numbers
+
+                    </h3>
+
+                    <p class="mt-2 text-sm text-content-muted">
+
+                        Inter with tabular figures for consistent
+                        digit alignment.
+
+                    </p>
+
+                    <div class="fb-card-grid mt-4
+                                [--fb-card-grid-min:15rem]">
+
+                        <article class="rounded-card
+                                        bg-surface-subtle p-5">
+
+                            <p class="text-sm text-content-muted">
+                                Meals rescued
+                            </p>
+
+                            <p class="mt-3 font-sans text-3xl
+                                      font-bold tabular-nums" aria-live="polite">
+
+                                {{ formatNumber(mealCount()) }}
+
+                            </p>
+
+                            <div class="mt-4 flex gap-2">
+
+                                <button type="button" (click)="decreaseMealCount()"
+                                    aria-label="Decrease meal count by ten" class="size-touch-min
+                                           rounded-control border
+                                           border-border-input
+                                           bg-surface-card
+                                           text-xl font-semibold
+                                           hover:bg-surface-hover">
+
+                                    −
+
+                                </button>
+
+                                <button type="button" (click)="increaseMealCount()"
+                                    aria-label="Increase meal count by ten" class="size-touch-min
+                                           rounded-control
+                                           bg-action-primary
+                                           text-action-primary-content
+                                           text-xl font-semibold">
+
+                                    +
+
+                                </button>
+
+                            </div>
+
+                        </article>
+
+                        <article class="rounded-card
+                                        bg-surface-subtle p-5">
+
+                            <p class="text-sm text-content-muted">
+                                Timer specimen
+                            </p>
+
+                            <p class="mt-3 font-sans text-3xl
+                                      font-bold tabular-nums">
+
+                                04:38
+
+                            </p>
+
+                            <p class="mt-2 text-xs text-content-muted">
+
+                                Static minute and second example
+
+                            </p>
+
+                        </article>
+
+                        <article class="rounded-card
+                                        bg-surface-subtle p-5">
+
+                            <label for="preview-otp" class="text-sm font-medium">
+
+                                OTP specimen
+
+                            </label>
+
+                            <input id="preview-otp" type="text" inputmode="numeric" autocomplete="off" maxlength="6"
+                                [value]="otp()" (input)="updateOtp($event)" class="mt-3 w-full min-h-control-lg
+                                       rounded-control border
+                                       border-border-input
+                                       bg-surface-card px-3 py-2
+                                       text-center font-sans
+                                       text-xl font-semibold
+                                       tracking-widest tabular-nums
+                                       slashed-zero" />
+
+                            <p class="mt-2 text-xs text-content-muted">
+
+                                Demo code. No real verification.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 04. SPACING AND SIZING -->
+
+            <section aria-labelledby="spacing-heading" class="rounded-card border
+                       border-border-default bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    04 / DIMENSIONS
+                </p>
+
+                <h2 id="spacing-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Spacing and sizing
+
+                </h2>
+
+                <div class="mt-6 grid gap-8 lg:grid-cols-2">
+
+                    <div>
+
+                        <h3 class="font-heading text-lg font-semibold">
+                            Four-pixel spacing scale
+                        </h3>
+
+                        <div class="mt-4 space-y-3">
+
+                            @for (sample of spacing; track sample.label) {
+
+                            <div class="flex items-center gap-4">
+
+                                <span class="w-12 shrink-0
+                                                 text-sm tabular-nums">
+
+                                    {{ sample.pixels }}px
+
+                                </span>
+
+                                <div class="h-4 rounded-small
+                                               bg-action-primary" [class]="sample.className">
+                                </div>
+
+                                <span class="font-mono text-xs
+                                                 text-content-muted">
+
+                                    {{ sample.className }}
+
+                                </span>
+
+                            </div>
+
+                            }
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3 class="font-heading text-lg font-semibold">
+                            Control dimensions
+                        </h3>
+
+                        <div class="mt-4 flex flex-col
+                                    items-start gap-4">
+
+                            @for (sample of controls; track sample.label) {
+
+                            <div class="flex flex-wrap
+                                            items-center gap-3">
+
+                                <div class="inline-flex items-center
+                                               justify-center
+                                               rounded-control
+                                               bg-action-secondary
+                                               px-4 py-2 text-sm
+                                               font-medium
+                                               text-action-secondary-content" [class]="sample.className">
+
+                                    {{ sample.label }}
+
+                                </div>
+
+                                <span class="text-sm
+                                                 tabular-nums
+                                                 text-content-muted">
+
+                                    {{ sample.pixels }}px
+
+                                </span>
+
+                            </div>
+
+                            }
+
+                        </div>
+
+                        <h4 class="mt-6 font-heading
+                                   text-base font-semibold">
+
+                            Touch targets
+
+                        </h4>
+
+                        <div class="mt-3 flex flex-wrap
+                                    items-end gap-4">
+
+                            <div class="text-center">
+
+                                <button type="button" aria-label="Standard touch target specimen"
+                                    (click)="testAction('44px touch target')" class="size-touch-min
+                                           rounded-control border
+                                           border-border-input
+                                           bg-surface-subtle
+                                           font-semibold">
+
+                                    +
+
+                                </button>
+
+                                <p class="mt-2 text-xs">
+                                    44px
+                                </p>
+
+                            </div>
+
+                            <div class="text-center">
+
+                                <button type="button" aria-label="Mobile touch target specimen"
+                                    (click)="testAction('48px touch target')" class="size-touch-mobile
+                                           rounded-control
+                                           bg-action-primary
+                                           font-semibold
+                                           text-action-primary-content">
+
+                                    +
+
+                                </button>
+
+                                <p class="mt-2 text-xs">
+                                    48px
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 05. BORDERS, RADIUS AND ELEVATION -->
+
+            <section aria-labelledby="elevation-heading" class="rounded-card border
+                       border-border-default bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    05 / SURFACES
+                </p>
+
+                <h2 id="elevation-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Borders, radius and elevation
+
+                </h2>
+
+                <h3 class="mt-6 font-heading text-lg font-semibold">
+                    Corner radius
+                </h3>
+
+                <div class="mt-4 grid grid-cols-2 gap-4
+                            xs:grid-cols-4 xl:grid-cols-8">
+
+                    @for (sample of radii; track sample.label) {
+
+                    <figure class="min-w-0">
+
+                        <div class="aspect-square
+                                       border border-border-selected
+                                       bg-surface-selected" [class]="sample.className">
+                        </div>
+
+                        <figcaption class="mt-2 text-sm font-medium">
+
+                            {{ sample.label }}
+
+                        </figcaption>
+
+                        <p class="text-xs tabular-nums
+                                      text-content-muted">
+
+                            {{ sample.pixels }}px
+
+                        </p>
+
+                    </figure>
+
+                    }
+
+                </div>
+
+                <h3 class="mt-8 font-heading text-lg font-semibold">
+                    Border hierarchy
+                </h3>
+
+                <div class="mt-4 grid gap-3 sm:grid-cols-3">
+
+                    <div class="rounded-control border
+                                border-border-default p-4">
+
+                        <p class="text-sm">Default · 1px</p>
+
+                    </div>
+
+                    <div class="rounded-control border-2
+                                border-border-selected p-4">
+
+                        <p class="text-sm">Selected · 2px</p>
+
+                    </div>
+
+                    <div class="rounded-control border-l-4
+                                border-status-danger-strong
+                                bg-status-danger-bg p-4
+                                text-status-danger">
+
+                        <p class="text-sm">Accent · 4px</p>
+
+                    </div>
+
+                </div>
+
+                <h3 class="mt-8 font-heading text-lg font-semibold">
+                    Elevation levels
+                </h3>
+
+                <div class="mt-4 grid grid-cols-2 gap-5
+                            sm:grid-cols-3 xl:grid-cols-4
+                            rounded-feature bg-surface-page
+                            p-5">
+
+                    @for (sample of elevations; track sample.label) {
+
+                    <div class="flex min-h-24 flex-col
+                                   justify-center rounded-card
+                                   border border-border-default
+                                   bg-surface-card p-4" [class]="sample.className">
+
+                        <p class="font-medium">
+
+                            {{ sample.label }}
+
+                        </p>
+
+                        <p class="mt-1 break-all font-mono
+                                      text-xs text-content-muted">
+
+                            {{ sample.className }}
+
+                        </p>
+
+                    </div>
+
+                    }
+
+                </div>
+
+            </section>
+
+
+            <!-- 06. ACTIONS AND FORM FOUNDATIONS -->
+
+            <section aria-labelledby="controls-heading" class="rounded-card border
+                       border-border-default bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    06 / INTERACTION
+                </p>
+
+                <h2 id="controls-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Interactive foundations
+
+                </h2>
+
+                <h3 class="mt-6 font-heading text-lg font-semibold">
+                    Action variants
+                </h3>
+
+                <div class="mt-4 flex flex-wrap gap-3">
+
+                    @for (button of buttons; track button.label) {
+
+                    <button type="button" (click)="testAction(button.label)" class="inline-flex min-h-control-md
+                                   items-center justify-center
+                                   rounded-control px-5 py-2
+                                   text-sm font-semibold
+                                   transition-colors
+                                   motion-reduce:transition-none" [class]="button.className">
+
+                        {{ button.label }}
+
+                    </button>
+
+                    }
+
+                    <button type="button" disabled class="min-h-control-md rounded-control
+                               bg-action-disabled px-5 py-2
+                               text-sm font-semibold
+                               text-action-disabled-content">
+
+                        Disabled
+
+                    </button>
+
+                </div>
+
+                <div class="mt-4 rounded-panel
+                            bg-surface-subtle px-4 py-3
+                            text-sm text-content-secondary" role="status">
+
+                    {{ feedback() }}
+
+                </div>
+
+
+                <!-- Form specimens -->
+
+                <h3 class="mt-8 font-heading text-lg font-semibold">
+                    Form controls
+                </h3>
+
+                <div class="fb-form-grid mt-4">
+
+                    <div class="fb-form-field">
+
+                        <label for="preview-title" class="text-sm font-medium">
+
+                            Donation title
+
+                        </label>
+
+                        <input id="preview-title" type="text" placeholder="Enter donation title" class="w-full min-h-control-md
+                                   rounded-control border
+                                   border-border-input
+                                   bg-surface-card px-4 py-2" />
+
+                    </div>
+
+                    <div class="fb-form-field">
+
+                        <label for="preview-category" class="text-sm font-medium">
+
+                            Food category
+
+                        </label>
+
+                        <select id="preview-category" class="w-full min-h-control-md
+                                   rounded-control border
+                                   border-border-input
+                                   bg-surface-card px-4 py-2">
+
+                            <option value="">Select category</option>
+                            <option>Cooked food</option>
+                            <option>Bakery products</option>
+                            <option>Fresh produce</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="fb-form-field">
+
+                        <label for="preview-quantity" class="text-sm font-medium">
+
+                            Quantity — invalid specimen
+
+                        </label>
+
+                        <input id="preview-quantity" type="number" min="1" value="0" readonly aria-invalid="true"
+                            aria-describedby="preview-quantity-error" class="w-full min-h-control-md
+                                   rounded-control border
+                                   border-border-invalid
+                                   bg-surface-card px-4 py-2
+                                   tabular-nums" />
+
+                        <p id="preview-quantity-error" class="text-xs text-status-danger">
+
+                            Quantity must be greater than zero.
+
+                        </p>
+
+                    </div>
+
+                    <div class="fb-form-field">
+
+                        <label for="preview-disabled" class="text-sm font-medium">
+
+                            Disabled field
+
+                        </label>
+
+                        <input id="preview-disabled" type="text" value="Unavailable" disabled class="w-full min-h-control-md
+                                   rounded-control border
+                                   border-border-disabled
+                                   bg-surface-disabled
+                                   px-4 py-2
+                                   text-content-disabled" />
+
+                    </div>
+
+                    <div class="fb-form-field fb-form-field-full">
+
+                        <label for="preview-notes" class="text-sm font-medium">
+
+                            Collection instructions
+
+                        </label>
+
+                        <textarea id="preview-notes" rows="3" placeholder="Add collection instructions" class="w-full rounded-control border
+                                   border-border-input
+                                   bg-surface-card px-4 py-3">
+                        </textarea>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-6">
+
+                    <label class="flex min-h-control-md
+                                  items-center gap-3">
+
+                        <input type="checkbox" class="size-5" />
+
+                        <span class="text-sm">
+                            Food safety confirmed
+                        </span>
+
+                    </label>
+
+                    <fieldset class="flex flex-wrap gap-4">
+
+                        <legend class="mb-2 text-sm font-medium">
+                            Collection method
+                        </legend>
+
+                        <label class="flex min-h-control-md
+                                      items-center gap-2">
+
+                            <input type="radio" name="preview-collection" value="pickup" checked class="size-5" />
+
+                            <span class="text-sm">Pickup</span>
+
+                        </label>
+
+                        <label class="flex min-h-control-md
+                                      items-center gap-2">
+
+                            <input type="radio" name="preview-collection" value="delivery" class="size-5" />
+
+                            <span class="text-sm">Delivery</span>
+
+                        </label>
+
+                    </fieldset>
+
+                </div>
+
+            </section>
+
+
+            <!-- 07. OPERATIONAL STATUS SYSTEM -->
+
+            <section aria-labelledby="status-heading" class="rounded-card border
+                       border-border-default bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    07 / SEMANTIC STATUS
+                </p>
+
+                <h2 id="status-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Operational statuses
+
+                </h2>
+
+                <div class="mt-6 grid gap-3
+                            xs:grid-cols-2 lg:grid-cols-3">
+
+                    @for (status of statuses; track status.category) {
+
+                    <div class="rounded-panel
+                                    border border-border-default
+                                    bg-surface-page p-4">
+
+                        <p class="mb-3 text-xs
+                                      text-content-muted">
+
+                            {{ status.category }}
+
+                        </p>
+
+                        <span class="inline-flex
+                                       min-h-badge-md items-center
+                                       rounded-full border
+                                       px-3 py-1
+                                       text-xs font-semibold" [class]="status.className">
+
+                            {{ status.label }}
+
+                        </span>
+
+                    </div>
+
+                    }
+
+                </div>
+
+                <div class="mt-6 rounded-panel
+                            border border-status-info-border
+                            bg-status-info-bg p-4
+                            text-status-info">
+
+                    <p class="font-semibold">
+                        Information
+                    </p>
+
+                    <p class="mt-1 text-sm">
+
+                        Status indicators use descriptive text,
+                        not colour alone.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 08. DYNAMIC STATE -->
+
+            <section aria-labelledby="state-heading" class="rounded-card border
+                       border-border-default bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    08 / DYNAMIC STATE
+                </p>
+
+                <h2 id="state-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    State and numerical styling
+
+                </h2>
+
+                <div class="mt-6 grid gap-6 lg:grid-cols-2">
+
+                    <div class="rounded-card
+                                bg-surface-subtle p-5">
+
+                        <div class="flex items-center
+                                    justify-between gap-3">
+
+                            <label for="preview-progress" class="text-sm font-medium">
+
+                                Allocation progress
+
+                            </label>
+
+                            <p class="font-sans text-2xl
+                                      font-bold tabular-nums">
+
+                                {{ progress() }}%
+
+                            </p>
+
+                        </div>
+
+                        <div role="progressbar" aria-label="Illustrative allocation progress" aria-valuemin="0"
+                            aria-valuemax="100" [attr.aria-valuenow]="progress()" class="mt-4 h-3 overflow-hidden
+                                   rounded-full bg-surface-muted">
+
+                            <div class="h-full rounded-full
+                                       bg-action-primary
+                                       transition-[width]
+                                       motion-reduce:transition-none" [style.width.%]="progress()">
+                            </div>
+
+                        </div>
+
+                        <input id="preview-progress" type="range" min="0" max="100" [value]="progress()"
+                            (input)="updateProgress($event)" class="mt-5 w-full" />
+
+                        <div class="mt-3 flex flex-wrap
+                                    justify-between gap-2
+                                    text-xs text-content-muted
+                                    tabular-nums">
+
+                            <span>
+                                {{ progress() }} portions allocated
+                            </span>
+
+                            <span>
+                                {{ 100 - progress() }} remaining
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <button type="button" (click)="toggleSelectedCard()" [attr.aria-pressed]="selectedCard()" class="w-full rounded-card border
+                                   p-5 text-left
+                                   transition-colors
+                                   motion-reduce:transition-none" [class.bg-surface-selected]="selectedCard()"
+                            [class.border-border-selected]="selectedCard()" [class.bg-surface-card]="!selectedCard()"
+                            [class.border-border-input]="!selectedCard()">
+
+                            <div class="flex
+                                        items-center justify-between
+                                        gap-3">
+
+                                <span class="font-heading text-lg
+                                             font-semibold">
+
+                                    Community kitchen
+
+                                </span>
+
+                                <span class="rounded-full
+                                             bg-status-brand-bg
+                                             px-3 py-1 text-xs
+                                             text-status-brand">
+
+                                    {{ selectedCard()
+                                    ? 'Selected'
+                                    : 'Not selected' }}
+
+                                </span>
+
+                            </div>
+
+                            <p class="mt-3 text-sm
+                                      text-content-muted">
+
+                                Click to verify conditional
+                                Angular class bindings.
+
+                            </p>
+
+                            <p class="mt-3 font-sans text-xl
+                                      font-bold tabular-nums">
+
+                                100 portions
+
+                            </p>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 09. RESPONSIVE LAYOUTS -->
+
+            <section aria-labelledby="layout-heading" class="rounded-card border
+                       border-border-default bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    09 / RESPONSIVE LAYOUTS
+                </p>
+
+                <h2 id="layout-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Layout patterns
+
+                </h2>
+
+                <p class="mt-2 text-sm text-content-muted">
+
+                    Resize your browser to observe actual
+                    responsive behaviour.
+
+                </p>
+
+                <h3 class="mt-6 font-heading text-lg font-semibold">
+                    Adaptive metric grid
+                </h3>
+
+                <div class="fb-metric-grid mt-4">
+
+                    @for (metric of metrics; track metric.label) {
+
+                    <article class="rounded-card
+                                        border border-border-default
+                                        bg-surface-page p-5">
+
+                        <p class="text-sm text-content-muted">
+
+                            {{ metric.label }}
+
+                        </p>
+
+                        <p class="mt-3 font-sans text-3xl
+                                      font-bold tabular-nums">
+
+                            {{ metric.value }}
+
+                        </p>
+
+                        <p class="mt-2 text-xs text-content-muted">
+
+                            {{ metric.description }}
+
+                        </p>
+
+                    </article>
+
+                    }
+
+                </div>
+
+                <h3 class="mt-8 font-heading text-lg font-semibold">
+                    Split content layout
+                </h3>
+
+                <div class="fb-split-layout mt-4">
+
+                    <div class="fb-split-main rounded-card
+                                bg-surface-subtle p-5">
+
+                        <h4 class="font-heading text-lg font-semibold">
+                            Primary content
+                        </h4>
+
+                        <p class="mt-2 text-sm text-content-muted">
+
+                            Donation details, operational records
+                            and primary page information.
+
+                        </p>
+
+                    </div>
+
+                    <aside class="fb-split-aside rounded-card
+                                  bg-surface-selected p-5">
+
+                        <h4 class="font-heading text-lg font-semibold">
+                            Supporting panel
+                        </h4>
+
+                        <p class="mt-2 text-sm text-content-muted">
+
+                            Allocation summaries, contextual
+                            information and secondary actions.
+
+                        </p>
+
+                    </aside>
+
+                </div>
+
+
+                <!-- Breakpoint table -->
+
+                <h3 class="mt-8 font-heading text-lg font-semibold">
+                    Responsive breakpoints
+                </h3>
+
+                <div class="mt-4 rounded-panel
+                            border border-border-default">
+
+                    <div class="fb-table-scroll" tabindex="0" role="region"
+                        aria-label="Responsive breakpoint reference">
+
+                        <table class="w-full min-w-112
+                                      text-left text-sm">
+
+                            <thead class="bg-surface-subtle">
+
+                                <tr>
+
+                                    <th scope="col" class="p-3">
+                                        Breakpoint
+                                    </th>
+
+                                    <th scope="col" class="p-3">
+                                        Minimum width
+                                    </th>
+
+                                    <th scope="col" class="p-3">
+                                        Purpose
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody class="divide-y
+                                          divide-border-default">
+
+                                @for (
+                                breakpoint of breakpoints;
+                                track breakpoint.label
+                                ) {
+
+                                <tr>
+
+                                    <th scope="row" class="p-3 font-mono
+                                                   font-medium">
+
+                                        {{ breakpoint.label }}
+
+                                    </th>
+
+                                    <td class="p-3 tabular-nums">
+
+                                        {{ breakpoint.width }}
+
+                                    </td>
+
+                                    <td class="p-3
+                                                   text-content-muted">
+
+                                        {{ breakpoint.description }}
+
+                                    </td>
+
+                                </tr>
+
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-6 rounded-panel
+                            bg-surface-subtle p-4">
+
+                    <p class="text-xs text-content-muted">
+                        Active responsive utility
+                    </p>
+
+                    <p class="mt-1 font-semibold">
+
+                        <span class="xs:hidden">Base</span>
+                        <span class="hidden xs:inline sm:hidden">xs</span>
+                        <span class="hidden sm:inline md:hidden">sm</span>
+                        <span class="hidden md:inline lg:hidden">md</span>
+                        <span class="hidden lg:inline xl:hidden">lg</span>
+                        <span class="hidden xl:inline 2xl:hidden">xl</span>
+                        <span class="hidden 2xl:inline 3xl:hidden">2xl</span>
+                        <span class="hidden 3xl:inline">3xl</span>
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 10. ACCESSIBILITY -->
+
+            <section aria-labelledby="accessibility-heading" class="rounded-card border
+                       border-border-default bg-surface-card
+                       p-card-compact shadow-card
+                       sm:p-card-default">
+
+                <p class="text-xs font-semibold
+                          tracking-wide text-content-link">
+                    10 / ACCESSIBILITY
+                </p>
+
+                <h2 id="accessibility-heading" class="mt-2 font-heading text-2xl font-bold">
+
+                    Accessibility foundations
+
+                </h2>
+
+                <div class="mt-6 grid gap-5 lg:grid-cols-2">
+
+                    <div class="rounded-card border
+                                border-border-default p-5">
+
+                        <h3 class="font-heading text-lg font-semibold">
+                            Keyboard focus
+                        </h3>
+
+                        <p class="mt-2 text-sm text-content-muted">
+
+                            Use Tab and Shift + Tab to navigate
+                            between these controls.
+
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-3">
+
+                            <button type="button" (click)="testAction('Keyboard button')" class="min-h-control-md
+                                       rounded-control
+                                       bg-action-primary
+                                       px-4 text-sm font-medium
+                                       text-action-primary-content">
+
+                                Focus me
+
+                            </button>
+
+                            <a routerLink="/" class="inline-flex min-h-control-md
+                                       items-center rounded-control
+                                       border border-border-input
+                                       px-4 text-sm font-medium">
+
+                                Website link
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="rounded-card
+                                bg-brand-900 p-5
+                                text-white fb-focus-inverse">
+
+                        <h3 class="font-heading text-lg font-semibold">
+                            Inverse focus
+                        </h3>
+
+                        <p class="mt-2 text-sm text-mint-100">
+
+                            Focus indicators remain visible
+                            on dark brand surfaces.
+
+                        </p>
+
+                        <button type="button" (click)="testAction('Inverse focus button')" class="mt-4 min-h-control-md
+                                   rounded-control bg-brand-800
+                                   px-4 text-sm font-medium
+                                   text-white">
+
+                            Focus on brand surface
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="rounded-card border
+                                border-border-default p-5">
+
+                        <h3 class="font-heading text-lg font-semibold">
+                            Reduced motion
+                        </h3>
+
+                        <p class="mt-2 text-sm text-content-muted">
+
+                            This decorative animation stops when
+                            reduced motion is enabled.
+
+                        </p>
+
+                        <div class="mt-4 flex h-16
+                                    items-center justify-center
+                                    rounded-panel bg-surface-subtle">
+
+                            <span aria-hidden="true" class="fb-motion-decorative
+                                       size-6 rounded-full
+                                       bg-action-primary
+                                       animate-pulse">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="rounded-card border
+                                border-border-default p-5">
+
+                        <h3 class="font-heading text-lg font-semibold">
+                            Text selection
+                        </h3>
+
+                        <p class="mt-2 text-sm text-content-muted">
+
+                            Select the text below to verify the
+                            theme-aware selection colours.
+
+                        </p>
+
+                        <p class="mt-4 font-medium">
+
+                            Together, we can build a future
+                            without food waste.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-6 rounded-panel
+                            bg-surface-subtle p-4">
+
+                    <p class="text-sm font-semibold">
+                        Accessibility verification target
+                    </p>
+
+                    <p class="mt-2 text-sm text-content-muted">
+
+                        WCAG 2.2 AA, visible keyboard focus,
+                        descriptive control names, responsive
+                        reflow and reduced-motion support.
+
+                        Full compliance requires additional
+                        component and page-level testing.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FINAL PREVIEW ACTIONS -->
+
+            <section class="rounded-card border
+                            border-border-default
+                            bg-surface-card
+                            p-card-default shadow-card">
+
+                <div class="fb-page-header">
+
+                    <div class="fb-page-header-content">
+
+                        <h2 class="font-heading text-xl font-bold">
+
+                            Development reference
+
+                        </h2>
+
+                        <p class="mt-2 text-sm text-content-muted">
+
+                            These specimens do not submit forms,
+                            call APIs or modify food rescue records.
+
+                        </p>
+
+                    </div>
+
+                    <div class="fb-page-header-actions">
+
+                        <button type="button" (click)="resetPreview()" class="min-h-control-md
+                                   rounded-control border
+                                   border-border-input
+                                   px-4 text-sm font-medium
+                                   hover:bg-surface-hover">
+
+                            Reset preview values
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="mt-4 text-sm text-content-muted" role="status">
+
+                    {{ feedback() }}
+
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="border-t border-border-default
+                   bg-surface-card">
+
+        <div class="fb-container-public">
+
+            <div class="flex flex-wrap items-center
+                        justify-between gap-3 py-6
+                        text-sm text-content-muted">
+
+                <p>FoodBridge · Design System v0.1</p>
+
+                <p>Development reference · FE-006.13</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>

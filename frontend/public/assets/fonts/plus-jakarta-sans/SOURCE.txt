@@ -1,0 +1,7 @@
+﻿Font: Plus Jakarta Sans
+Package: @fontsource-variable/plus-jakarta-sans
+Package version: 5.3.1
+Subset: Latin
+Style: Normal
+Weight range: 200-800
+License: SIL Open Font License 1.1

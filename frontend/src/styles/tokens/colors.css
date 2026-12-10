@@ -1,0 +1,122 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — PRIMITIVE COLOUR TOKENS
+ * ============================================================
+ *
+ * Task: FE-006.03
+ * Framework: Tailwind CSS v4
+ *
+ * Purpose:
+ * Define the foundational FoodBridge colour palette.
+ *
+ * These are primitive design tokens.
+ * Semantic and component-specific colours are defined separately.
+ *
+ * Shade convention:
+ * 50  = Lightest
+ * 500 = Mid-range
+ * 950 = Darkest
+ *
+ * ============================================================
+ */
+
+@theme static {
+
+    /* ========================================================
+       01. BRAND FOREST
+       Primary FoodBridge brand identity
+       ======================================================== */
+
+    --color-brand-50:  #f0f7f4;
+    --color-brand-100: #dfeee8;
+    --color-brand-200: #c1ded2;
+    --color-brand-300: #98c9b8;
+    --color-brand-400: #68ad96;
+    --color-brand-500: #45927c;
+    --color-brand-600: #327c68;
+    --color-brand-700: #226b57;
+    --color-brand-800: #1a4d40;
+    --color-brand-900: #102f2b;
+    --color-brand-950: #081e1b;
+
+
+    /* ========================================================
+       02. EMERALD
+       Supporting green colour family
+       ======================================================== */
+
+    --color-emerald-50:  #ecfdf5;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-200: #a7e8cc;
+    --color-emerald-300: #78d1ad;
+    --color-emerald-400: #48b88d;
+    --color-emerald-500: #2a9d72;
+    --color-emerald-600: #20835f;
+    --color-emerald-700: #196c4e;
+    --color-emerald-800: #17563f;
+    --color-emerald-900: #124332;
+    --color-emerald-950: #09291f;
+
+
+    /* ========================================================
+       03. MINT
+       Supporting surfaces and soft accents
+       ======================================================== */
+
+    --color-mint-50:  #f2faf6;
+    --color-mint-100: #d9f0e5;
+    --color-mint-200: #bde5d2;
+    --color-mint-300: #98d4b8;
+    --color-mint-400: #70bf9d;
+    --color-mint-500: #4da781;
+    --color-mint-600: #378a69;
+    --color-mint-700: #286f55;
+    --color-mint-800: #225943;
+    --color-mint-900: #1a4434;
+    --color-mint-950: #0d2920;
+
+
+    /* ========================================================
+       04. LIME
+       Brand accent and prominent visual highlights
+       ======================================================== */
+
+    --color-lime-50:  #f8ffeb;
+    --color-lime-100: #f0ffd1;
+    --color-lime-200: #e5ffaf;
+    --color-lime-300: #d9ff91;
+    --color-lime-400: #c2eb67;
+    --color-lime-500: #a7d646;
+    --color-lime-600: #85b32c;
+    --color-lime-700: #668c21;
+    --color-lime-800: #506c20;
+    --color-lime-900: #43591e;
+    --color-lime-950: #24330d;
+
+
+    /* ========================================================
+       05. NEUTRAL
+       Green-tinted application surfaces and typography
+       ======================================================== */
+
+    --color-neutral-50:  #f5f7f6;
+    --color-neutral-100: #edf1ee;
+    --color-neutral-200: #dfe7e2;
+    --color-neutral-300: #c8d3cd;
+    --color-neutral-400: #a1b0a8;
+    --color-neutral-500: #7f9188;
+    --color-neutral-600: #65776f;
+    --color-neutral-700: #4b5e55;
+    --color-neutral-800: #34463f;
+    --color-neutral-900: #21342c;
+    --color-neutral-950: #101f19;
+
+
+    /* ========================================================
+       06. ABSOLUTE COLOURS
+       ======================================================== */
+
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+}

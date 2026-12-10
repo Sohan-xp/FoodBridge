@@ -1,0 +1,63 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — SELF-HOSTED FONTS
+ * ============================================================
+ *
+ * Task: FE-006.05 — Revised
+ *
+ * Heading font: Plus Jakarta Sans
+ * UI and body font: Inter
+ *
+ * Format: WOFF2 Variable
+ * License: SIL Open Font License 1.1
+ *
+ * ============================================================
+ */
+
+
+/* ============================================================
+   01. INTER — NORMAL
+   UI, body text, forms and operational data
+   ============================================================ */
+
+@font-face {
+    font-family: "Inter";
+
+    src: url("/assets/fonts/inter/InterVariable.woff2") format("woff2");
+
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+
+/* ============================================================
+   02. INTER — ITALIC
+   Emphasized body content and supporting text
+   ============================================================ */
+
+@font-face {
+    font-family: "Inter";
+
+    src: url("/assets/fonts/inter/InterVariable-Italic.woff2") format("woff2");
+
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+
+/* ============================================================
+   03. PLUS JAKARTA SANS — NORMAL
+   Brand headlines, page titles and section headings
+   ============================================================ */
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+
+    src: url("/assets/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.woff2") format("woff2");
+
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}

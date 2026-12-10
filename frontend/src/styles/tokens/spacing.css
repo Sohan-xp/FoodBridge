@@ -1,0 +1,106 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — SPACING TOKENS
+ * ============================================================
+ *
+ * Task: FE-006.06
+ * Framework: Tailwind CSS v4
+ *
+ * Retains Tailwind's native four-pixel spacing system.
+ * Adds semantic spacing values for shared UI and layouts.
+ *
+ * ============================================================
+ */
+
+:root {
+
+    /* ========================================================
+       01. PAGE PADDING
+       ======================================================== */
+
+    --fb-page-padding-mobile: 1rem;
+    --fb-page-padding-tablet: 1.5rem;
+    --fb-page-padding-desktop: 2rem;
+
+
+    /* ========================================================
+       02. CARD PADDING
+       ======================================================== */
+
+    --fb-card-padding-compact: 1rem;
+    --fb-card-padding-default: 1.5rem;
+    --fb-card-padding-spacious: 2rem;
+
+
+    /* ========================================================
+       03. LAYOUT GAPS
+       ======================================================== */
+
+    --fb-grid-gap-compact: 0.75rem;
+    --fb-grid-gap-default: 1rem;
+    --fb-grid-gap-spacious: 1.5rem;
+
+
+    /* ========================================================
+       04. FORM SPACING
+       ======================================================== */
+
+    --fb-form-label-gap: 0.5rem;
+    --fb-form-field-gap: 1rem;
+    --fb-form-section-gap: 1.5rem;
+
+
+    /* ========================================================
+       05. PUBLIC WEBSITE SECTIONS
+       ======================================================== */
+
+    --fb-section-spacing-mobile: 3rem;
+    --fb-section-spacing-tablet: 4rem;
+    --fb-section-spacing-desktop: 5rem;
+    --fb-section-spacing-spacious: 6rem;
+
+}
+
+
+/* ============================================================
+   TAILWIND SEMANTIC SPACING MAPPINGS
+   ============================================================ */
+
+@theme inline {
+
+    /* Page padding */
+
+    --spacing-page-mobile: var(--fb-page-padding-mobile);
+    --spacing-page-tablet: var(--fb-page-padding-tablet);
+    --spacing-page-desktop: var(--fb-page-padding-desktop);
+
+
+    /* Card padding */
+
+    --spacing-card-compact: var(--fb-card-padding-compact);
+    --spacing-card-default: var(--fb-card-padding-default);
+    --spacing-card-spacious: var(--fb-card-padding-spacious);
+
+
+    /* Layout gaps */
+
+    --spacing-grid-compact: var(--fb-grid-gap-compact);
+    --spacing-grid-default: var(--fb-grid-gap-default);
+    --spacing-grid-spacious: var(--fb-grid-gap-spacious);
+
+
+    /* Form spacing */
+
+    --spacing-form-label: var(--fb-form-label-gap);
+    --spacing-form-field: var(--fb-form-field-gap);
+    --spacing-form-section: var(--fb-form-section-gap);
+
+
+    /* Website section spacing */
+
+    --spacing-section-mobile: var(--fb-section-spacing-mobile);
+    --spacing-section-tablet: var(--fb-section-spacing-tablet);
+    --spacing-section-desktop: var(--fb-section-spacing-desktop);
+    --spacing-section-spacious: var(--fb-section-spacing-spacious);
+
+}

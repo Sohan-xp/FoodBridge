@@ -1,0 +1,172 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — GLOBAL BASE STYLES
+ * ============================================================
+ *
+ * Task: FE-006.10
+ * Framework: Tailwind CSS v4
+ *
+ * Establishes document, typography, form and media defaults.
+ *
+ * All application colours use runtime semantic theme tokens.
+ *
+ * ============================================================
+ */
+
+@layer base {
+
+    /* ========================================================
+       01. DOCUMENT FOUNDATION
+       ======================================================== */
+
+    html {
+        min-height: 100%;
+
+        background-color: var(--fb-surface-page);
+
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+
+        scroll-behavior: auto;
+    }
+
+
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        margin: 0;
+
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        font-weight: var(--font-weight-normal);
+        line-height: var(--text-base--line-height);
+
+        background-color: var(--fb-surface-page);
+        color: var(--fb-text-primary);
+    }
+
+
+    /* ========================================================
+       02. ANGULAR APPLICATION ROOT
+       ======================================================== */
+
+    app-root {
+        display: block;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+
+    /* ========================================================
+       03. HEADING TYPOGRAPHY
+       ======================================================== */
+
+    :where(h1, h2, h3, h4, h5, h6) {
+        font-family: var(--font-heading);
+        overflow-wrap: break-word;
+    }
+
+
+    /* ========================================================
+       04. BODY CONTENT
+       ======================================================== */
+
+    :where(p, blockquote, dd) {
+        overflow-wrap: break-word;
+    }
+
+
+    :where(strong, b) {
+        font-weight: var(--font-weight-semibold);
+    }
+
+
+    :where(code, kbd, samp, pre) {
+        font-family: var(--font-mono);
+    }
+
+
+    /* ========================================================
+       05. FORM CONTROLS
+       ======================================================== */
+
+    :where(button, input, select, textarea) {
+        font-family: inherit;
+    }
+
+
+    :where(input:not([type="checkbox"]):not([type="radio"]),
+        textarea,
+        select) {
+        min-width: 0;
+    }
+
+
+    :where(textarea) {
+        resize: vertical;
+    }
+
+
+    :where(input, textarea)::placeholder {
+        color: var(--fb-text-subtle);
+        opacity: 1;
+    }
+
+
+    :where(input[type="checkbox"],
+        input[type="radio"],
+        input[type="range"]) {
+        accent-color: var(--fb-action-primary);
+    }
+
+
+    :where(button, select, summary) {
+        cursor: pointer;
+    }
+
+
+    :where(button:disabled,
+        input:disabled,
+        select:disabled,
+        textarea:disabled) {
+        cursor: not-allowed;
+    }
+
+
+    /* ========================================================
+       06. RESPONSIVE MEDIA
+       ======================================================== */
+
+    :where(img, video) {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+
+    :where(iframe) {
+        max-width: 100%;
+    }
+
+
+    /* ========================================================
+       07. HORIZONTAL SEPARATORS
+       ======================================================== */
+
+    :where(hr) {
+        border: 0;
+        border-top: var(--fb-border-width-default) solid var(--fb-border-default);
+    }
+
+
+    /* ========================================================
+       08. TEXT SELECTION
+       ======================================================== */
+
+    ::selection {
+        background-color: var(--fb-action-accent);
+        color: var(--fb-action-accent-content);
+    }
+
+}

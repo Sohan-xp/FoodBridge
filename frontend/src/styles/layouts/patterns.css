@@ -1,0 +1,494 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — REUSABLE LAYOUT PATTERNS
+ * ============================================================
+ *
+ * Task: FE-006.11
+ * Framework: Tailwind CSS v4
+ *
+ * Provides reusable, mobile-first layout patterns.
+ *
+ * Layout classes define structure and spacing only.
+ * Visual styling remains controlled by semantic utilities.
+ *
+ * ============================================================
+ */
+
+@layer components {
+
+    /* ========================================================
+       01. SHARED PAGE CONTAINERS
+       ======================================================== */
+
+    :where(.fb-container-public,
+        .fb-container-dashboard,
+        .fb-container-reading,
+        .fb-container-collector) {
+        width: 100%;
+        min-width: 0;
+
+        margin-inline: auto;
+
+        padding-inline: var(--fb-page-padding-mobile);
+    }
+
+
+    /* Public website container — 1440px */
+
+    .fb-container-public {
+        max-width: var(--fb-container-public);
+    }
+
+
+    /* Admin, Donor and NGO dashboard — 1600px */
+
+    .fb-container-dashboard {
+        max-width: var(--fb-container-dashboard);
+    }
+
+
+    /* Articles, legal content and narrow reading pages */
+
+    .fb-container-reading {
+        max-width: var(--fb-container-reading);
+    }
+
+
+    /* Mobile-first Collector content */
+
+    .fb-container-collector {
+        max-width: var(--fb-container-reading);
+    }
+
+
+    /* ========================================================
+       02. PUBLIC WEBSITE SECTION
+       ======================================================== */
+
+    .fb-section {
+        padding-block: var(--fb-section-spacing-mobile);
+    }
+
+
+    /* ========================================================
+       03. DASHBOARD PAGE
+       ======================================================== */
+
+    .fb-dashboard-page {
+        display: flex;
+        flex-direction: column;
+
+        min-width: 0;
+
+        gap: var(--fb-grid-gap-spacious);
+
+        padding-block: 1.5rem;
+    }
+
+
+    /* ========================================================
+       04. PAGE HEADING
+       ======================================================== */
+
+    .fb-page-header {
+        display: flex;
+        flex-direction: column;
+
+        min-width: 0;
+
+        align-items: flex-start;
+
+        gap: var(--fb-grid-gap-default);
+    }
+
+
+    .fb-page-header-content {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+
+    .fb-page-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+
+        align-items: center;
+
+        gap: 0.5rem;
+
+        width: 100%;
+    }
+
+
+    /* ========================================================
+       05. RESPONSIVE CARD GRID
+       ======================================================== */
+
+    /**
+     * Automatically adapts to available container width.
+     *
+     * Default preferred card width: 280px.
+     * Can be overridden using --fb-card-grid-min.
+     */
+
+    .fb-card-grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit,
+                minmax(min(100%, var(--fb-card-grid-min, 17.5rem)),
+                    1fr));
+
+        gap: var(--fb-grid-gap-default);
+
+        min-width: 0;
+    }
+
+
+    /**
+     * Operational statistics grid.
+     *
+     * Default preferred metric width: 192px.
+     */
+
+    .fb-metric-grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit,
+                minmax(min(100%, var(--fb-metric-grid-min, 12rem)),
+                    1fr));
+
+        gap: var(--fb-grid-gap-compact);
+
+        min-width: 0;
+    }
+
+
+    :where(.fb-card-grid,
+        .fb-metric-grid)>* {
+        min-width: 0;
+    }
+
+
+    /* ========================================================
+       06. SPLIT CONTENT LAYOUT
+       ======================================================== */
+
+    /**
+     * Primary content and a supporting side panel.
+     *
+     * Examples:
+     * - Donation details and allocation summary.
+     * - Reports and filters.
+     * - NGO profile and verification information.
+     */
+
+    .fb-split-layout {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        align-items: start;
+
+        gap: var(--fb-grid-gap-spacious);
+
+        min-width: 0;
+    }
+
+
+    .fb-split-main,
+    .fb-split-aside {
+        min-width: 0;
+    }
+
+
+    /* ========================================================
+       07. AUTHENTICATION LAYOUT
+       ======================================================== */
+
+    .fb-auth-layout {
+        display: grid;
+        place-items: center;
+
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        padding-inline: var(--fb-page-padding-mobile);
+        padding-block: 2rem;
+    }
+
+
+    .fb-auth-container {
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: var(--fb-container-auth);
+    }
+
+
+    /* ========================================================
+       08. FORM LAYOUT
+       ======================================================== */
+
+    .fb-form {
+        display: flex;
+        flex-direction: column;
+
+        min-width: 0;
+
+        gap: var(--fb-form-section-gap);
+    }
+
+
+    .fb-form-grid {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: var(--fb-form-field-gap);
+
+        min-width: 0;
+    }
+
+
+    .fb-form-field {
+        display: flex;
+        flex-direction: column;
+
+        min-width: 0;
+
+        gap: var(--fb-form-label-gap);
+    }
+
+
+    .fb-form-field-full {
+        grid-column: 1 / -1;
+    }
+
+
+    .fb-form-actions {
+        display: flex;
+        flex-direction: column;
+
+        gap: 0.75rem;
+
+        padding-top: var(--fb-form-field-gap);
+    }
+
+
+    /* ========================================================
+       09. COLLECTOR MOBILE CONTENT
+       ======================================================== */
+
+    .fb-collector-page {
+        display: flex;
+        flex-direction: column;
+
+        min-width: 0;
+
+        gap: var(--fb-grid-gap-default);
+
+        padding-block: 1rem;
+    }
+
+
+    /**
+     * Apply only when fixed bottom navigation is present.
+     *
+     * Reserves sufficient space for navigation
+     * and the device bottom safe area.
+     */
+
+    .fb-with-bottom-nav {
+        padding-bottom: calc(var(--fb-mobile-nav-total-height) + 1rem);
+    }
+
+
+    /**
+     * Horizontal safe-area support.
+     *
+     * Apply to the container that owns the page padding.
+     */
+
+    .fb-safe-inline {
+        padding-left: max(var(--fb-page-padding-mobile),
+                var(--fb-safe-area-left));
+
+        padding-right: max(var(--fb-page-padding-mobile),
+                var(--fb-safe-area-right));
+    }
+
+
+    /* ========================================================
+       10. TABLE OVERFLOW CONTAINER
+       ======================================================== */
+
+    /**
+     * Local horizontal scrolling for operational tables.
+     *
+     * Avoids horizontal scrolling across the entire page.
+     */
+
+    .fb-table-scroll {
+        width: 100%;
+
+        min-width: 0;
+
+        overflow-x: auto;
+    }
+
+
+    /* ========================================================
+       11. RESPONSIVE — SMALL TABLET
+       Tailwind sm: 40rem / 640px
+       ======================================================== */
+
+    @media (width >=40rem) {
+
+        .fb-form-actions {
+            flex-direction: row;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+    }
+
+
+    /* ========================================================
+       12. RESPONSIVE — TABLET
+       Tailwind md: 48rem / 768px
+       ======================================================== */
+
+    @media (width >=48rem) {
+
+        :where(.fb-container-public,
+            .fb-container-dashboard,
+            .fb-container-reading,
+            .fb-container-collector) {
+            padding-inline: var(--fb-page-padding-tablet);
+        }
+
+
+        .fb-section {
+            padding-block: var(--fb-section-spacing-tablet);
+        }
+
+
+        .fb-dashboard-page {
+            gap: 2rem;
+        }
+
+
+        .fb-page-header {
+            flex-direction: row;
+
+            flex-wrap: wrap;
+
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+
+        .fb-page-header-actions {
+            width: auto;
+
+            flex: 0 1 auto;
+        }
+
+
+        .fb-card-grid {
+            gap: var(--fb-grid-gap-spacious);
+        }
+
+
+        .fb-metric-grid {
+            gap: var(--fb-grid-gap-default);
+        }
+
+
+        .fb-form-grid {
+            grid-template-columns: repeat(2,
+                    minmax(0, 1fr));
+        }
+
+
+        .fb-auth-layout {
+            padding-inline: var(--fb-page-padding-tablet);
+        }
+
+
+        .fb-safe-inline {
+            padding-left: max(var(--fb-page-padding-tablet),
+                    var(--fb-safe-area-left));
+
+            padding-right: max(var(--fb-page-padding-tablet),
+                    var(--fb-safe-area-right));
+        }
+
+    }
+
+
+    /* ========================================================
+       13. RESPONSIVE — LAPTOP
+       Tailwind lg: 64rem / 1024px
+       ======================================================== */
+
+    @media (width >=64rem) {
+
+        .fb-section {
+            padding-block: var(--fb-section-spacing-desktop);
+        }
+
+    }
+
+
+    /* ========================================================
+       14. RESPONSIVE — DESKTOP
+       Tailwind xl: 80rem / 1280px
+       ======================================================== */
+
+    @media (width >=80rem) {
+
+        :where(.fb-container-public,
+            .fb-container-dashboard,
+            .fb-container-reading,
+            .fb-container-collector) {
+            padding-inline: var(--fb-page-padding-desktop);
+        }
+
+
+        .fb-dashboard-page {
+            padding-block: 2rem;
+        }
+
+
+        .fb-split-layout {
+            grid-template-columns:
+                minmax(0, 1fr) minmax(0, var(--fb-split-aside-width, 20rem));
+        }
+
+
+        .fb-metric-grid {
+            gap: var(--fb-grid-gap-spacious);
+        }
+
+
+        .fb-auth-layout {
+            padding-inline: var(--fb-page-padding-desktop);
+        }
+
+
+        .fb-safe-inline {
+            padding-left: max(var(--fb-page-padding-desktop),
+                    var(--fb-safe-area-left));
+
+            padding-right: max(var(--fb-page-padding-desktop),
+                    var(--fb-safe-area-right));
+        }
+
+    }
+
+}

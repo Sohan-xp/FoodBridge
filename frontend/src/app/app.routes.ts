@@ -7,7 +7,15 @@ import {
 import {
     ERROR_ROUTES,
 } from './features/errors/errors.routes';
+import { environment } from '../environments/environment';
 
+import {
+    developmentOnlyGuard
+} from './core/guards/development-only.guard';
+
+import {
+    DEVELOPMENT_ROUTES
+} from './core/config/development.routes';
 /**
  * FoodBridge Global Application Routes
  *
@@ -24,6 +32,11 @@ import {
  */
 
 export const routes: Routes = [
+
+
+    // Development-only routes
+    ...DEVELOPMENT_ROUTES,
+
 
     // ==========================================
     // AUTHENTICATION ROUTES

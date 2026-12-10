@@ -7,6 +7,8 @@
 
 import {
   ApplicationConfig,
+  inject,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 
@@ -23,6 +25,8 @@ import {
   provideFoodBridgeHttp,
 } from './core/config/http.providers';
 
+import { ThemeService } from
+  './core/services/theme/theme.service';
 
 export const appConfig: ApplicationConfig = {
 
@@ -45,6 +49,11 @@ export const appConfig: ApplicationConfig = {
       }),
 
     ),
+    provideAppInitializer(() => {
+
+      inject(ThemeService).initialize();
+
+    }),
 
     provideFoodBridgeHttp(),
 

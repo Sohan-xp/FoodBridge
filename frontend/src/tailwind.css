@@ -1,0 +1,87 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — TAILWIND CSS ENTRY POINT
+ * ============================================================
+ *
+ * Angular 21 + Tailwind CSS v4
+ *
+ * ============================================================
+ */
+
+
+/* 01. Tailwind framework */
+
+@import "tailwindcss" source("./app");
+
+
+/* 02. Primitive design tokens */
+
+@import "./styles/tokens/colors.css";
+
+@import "./styles/tokens/typography.css";
+
+
+/* 03. Spacing and sizing tokens */
+
+@import "./styles/tokens/spacing.css";
+
+@import "./styles/tokens/sizing.css";
+
+
+/* 04. Border, radius and elevation tokens */
+
+@import "./styles/tokens/borders.css";
+
+@import "./styles/tokens/elevation.css";
+
+
+/* 05. Responsive breakpoints */
+
+@import "./styles/tokens/breakpoints.css";
+
+
+/* 06. Runtime application themes */
+
+@import "./styles/themes/light.css";
+
+@import "./styles/themes/dark.css";
+
+
+/* 07. Semantic colour mappings */
+
+@import "./styles/tokens/semantic-colors.css";
+
+
+/* 08. Self-hosted fonts */
+
+@import "./styles/base/fonts.css";
+
+
+/* 09. Global base styles */
+
+@import "./styles/base/global.css";
+
+
+/* 10. Global accessibility styles */
+
+@import "./styles/base/accessibility.css";
+
+
+/* 11. Reusable layout patterns */
+
+@import "./styles/layouts/patterns.css";
+
+
+/* 12. Additional source detection */
+
+@source "./index.html";
+
+
+/* 13. Attribute-based dark mode */
+
+@custom-variant dark (
+    &:where(
+        [data-theme="dark"],
+        [data-theme="dark"] *
+    )
+);

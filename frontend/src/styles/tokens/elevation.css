@@ -1,0 +1,83 @@
+/**
+ * ============================================================
+ * FOODBRIDGE — THEME-AWARE ELEVATION
+ * ============================================================
+ *
+ * Task: FE-006.09.1
+ *
+ * Preserves the existing shadow utility names.
+ *
+ * ============================================================
+ */
+
+:root {
+
+    --fb-shadow-subtle:
+        0 1px 2px 0 rgb(16 47 43 / 0.04);
+
+    --fb-shadow-card:
+        0 1px 2px 0 rgb(16 47 43 / 0.04),
+        0 3px 8px -2px rgb(16 47 43 / 0.06);
+
+    --fb-shadow-raised:
+        0 4px 8px -2px rgb(16 47 43 / 0.06),
+        0 10px 20px -6px rgb(16 47 43 / 0.10);
+
+    --fb-shadow-dropdown:
+        0 4px 8px -2px rgb(16 47 43 / 0.08),
+        0 12px 24px -6px rgb(16 47 43 / 0.14);
+
+    --fb-shadow-dialog:
+        0 8px 16px -4px rgb(16 47 43 / 0.10),
+        0 24px 48px -8px rgb(16 47 43 / 0.18);
+
+    --fb-shadow-floating:
+        0 4px 10px -2px rgb(16 47 43 / 0.10),
+        0 16px 32px -6px rgb(16 47 43 / 0.16);
+
+}
+
+
+:root[data-theme="dark"] {
+
+    --fb-shadow-subtle:
+        0 1px 2px 0 rgb(0 0 0 / 0.18);
+
+    --fb-shadow-card:
+        0 1px 2px 0 rgb(0 0 0 / 0.16),
+        0 3px 8px -2px rgb(0 0 0 / 0.22);
+
+    --fb-shadow-raised:
+        0 4px 8px -2px rgb(0 0 0 / 0.22),
+        0 10px 20px -6px rgb(0 0 0 / 0.30);
+
+    --fb-shadow-dropdown:
+        0 4px 8px -2px rgb(0 0 0 / 0.28),
+        0 12px 24px -6px rgb(0 0 0 / 0.36);
+
+    --fb-shadow-dialog:
+        0 8px 16px -4px rgb(0 0 0 / 0.32),
+        0 24px 48px -8px rgb(0 0 0 / 0.44);
+
+    --fb-shadow-floating:
+        0 4px 10px -2px rgb(0 0 0 / 0.28),
+        0 16px 32px -6px rgb(0 0 0 / 0.40);
+
+}
+
+
+@theme inline {
+
+    --shadow-subtle: var(--fb-shadow-subtle);
+
+    --shadow-card: var(--fb-shadow-card);
+
+    --shadow-raised: var(--fb-shadow-raised);
+
+    --shadow-dropdown: var(--fb-shadow-dropdown);
+
+    --shadow-dialog: var(--fb-shadow-dialog);
+
+    --shadow-floating: var(--fb-shadow-floating);
+
+}
